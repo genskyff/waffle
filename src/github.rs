@@ -53,6 +53,7 @@ pub struct Stats {
     pub stars: u64,
     pub forks: u64,
     pub lines_changed: u64,
+    pub views: u64,
     pub repos: u64,
 }
 
@@ -102,6 +103,11 @@ struct YearContributions {
 #[serde(rename_all = "camelCase")]
 struct Calendar {
     total_contributions: u64,
+}
+
+#[derive(Deserialize)]
+struct Views {
+    count: u64,
 }
 
 #[derive(Deserialize)]
@@ -164,12 +170,19 @@ pub fn collect(token: &str) -> Result<Stats> {
     let (repos, lines_changed) = client
         .contributed(&profile.login, owned)
         .context("get contributor statistics")?;
+    let mut views = 0;
+    for repo in &repos {
+        views += client
+            .views(&repo.name_with_owner)
+            .context("get repository views")?;
+    }
 
     Ok(Stats {
         years,
         stars: repos.iter().map(|repo| repo.stargazer_count).sum(),
         forks: repos.iter().map(|repo| repo.fork_count).sum(),
         lines_changed,
+        views,
         repos: repos.len() as u64,
     })
 }
@@ -211,6 +224,11 @@ impl Client {
             .header("Authorization", &self.authorization)
             .header("X-GitHub-Api-Version", REST_API_VERSION)
             .call()
+    }
+
+    fn views(&self, repo: &str) -> Result<u64> {
+        let views: Views = self.get(repo, "traffic/views")?.body_mut().read_json()?;
+        Ok(views.count)
     }
 
     /// The repositories `login` has committed to, and the additions plus deletions made there.

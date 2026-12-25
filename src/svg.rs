@@ -44,6 +44,7 @@ pub fn stats(stats: &Stats) -> String {
         (117, stats.repos, "repositories"),
         (203, stats.stars, "stars"),
         (253, stats.forks, "forks"),
+        (301, stats.views, "14-day views"),
     ] {
         let value = group_digits(value);
         body += &format!("<text class=\"value\" x=\"{x}\" y=\"208\">{value}</text>\n");
@@ -122,6 +123,7 @@ mod tests {
             stars: 1,
             forks: 2,
             lines_changed: 3456,
+            views: 4,
             repos: 5,
         };
 
