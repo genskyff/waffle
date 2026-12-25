@@ -1,0 +1,51 @@
+name: Generate Images
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "5 0 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release
+        run: cargo build --locked --release --verbose
+
+      - name: Prepare branch
+        run: |
+          git config --global user.name Binwalker
+          git config --global user.email 43875771+genskyff@users.noreply.github.com
+          git fetch
+          git switch generated || git switch -c generated
+
+      - name: Generate
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+        run: ./target/release/waffle
+
+      - name: Commit
+        run: |
+          git add .
+          git commit -m "ci: update generated image" || true
+          git push -u origin generated
