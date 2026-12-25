@@ -19,9 +19,10 @@
     }
 
     text { fill: var(--muted); }
-    .total, .this-year text { fill: var(--text); }
+    .total, .value, .this-year text { fill: var(--text); }
     .total { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
     .subject { font-size: 14px; }
+    .value { font-size: 16px; font-weight: 600; }
     .unit { text-anchor: end; }
     .year text, .this-year text { text-anchor: middle; }
     .year text, .this-year text { font-variant-numeric: tabular-nums; }

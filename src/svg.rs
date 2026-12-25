@@ -8,7 +8,7 @@ const CARD: &str = include_str!("assets/card.svg");
 const LEFT: u64 = 20;
 const PITCH: u64 = 10;
 
-/// Contributions as a column of squares per year.
+/// Contributions as a column of squares per year, with the other numbers below.
 pub fn stats(stats: &Stats) -> String {
     const TOP: u64 = 72;
     const YEARS: usize = 5;
@@ -38,6 +38,16 @@ pub fn stats(stats: &Stats) -> String {
         let count = group_digits(count);
         body += &format!("<text x=\"{middle}\" y=\"66\">{count}</text>\n");
         body += &format!("<text x=\"{middle}\" y=\"176\">{year}</text>\n</g>\n");
+    }
+    for (x, value, label) in [
+        (LEFT, stats.lines_changed, "lines changed"),
+        (117, stats.repos, "repositories"),
+        (203, stats.stars, "stars"),
+        (253, stats.forks, "forks"),
+    ] {
+        let value = group_digits(value);
+        body += &format!("<text class=\"value\" x=\"{x}\" y=\"208\">{value}</text>\n");
+        body += &format!("<text x=\"{x}\" y=\"224\">{label}</text>\n");
     }
 
     let total = stats.years.iter().map(|&(_, count)| count).sum();
@@ -109,6 +119,10 @@ mod tests {
     fn draws_the_latest_years_with_the_total_of_all() {
         let stats = Stats {
             years: (2016..=2026).map(|year| (year, 1000)).collect(),
+            stars: 1,
+            forks: 2,
+            lines_changed: 3456,
+            repos: 5,
         };
 
         let image = super::stats(&stats);
@@ -121,5 +135,6 @@ mod tests {
         assert_eq!(image.matches(">1,000</text>").count(), 5);
         // 1000 contributions fill 50 of the 54 squares of each year.
         assert_eq!(image.matches("class=\"empty\"").count(), 5 * 4);
+        assert!(image.contains(">3,456</text>"));
     }
 }
