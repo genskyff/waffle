@@ -1,6 +1,6 @@
 //! Draws the images as grids of small squares, like the contribution calendar on a GitHub profile.
 
-use crate::github::Stats;
+use crate::github::{Language, Stats};
 
 const CARD: &str = include_str!("assets/card.svg");
 
@@ -56,6 +56,48 @@ pub fn stats(stats: &Stats) -> String {
     card(&group_digits(total), &subject, &group_digits(unit), &body)
 }
 
+/// A row of squares per language, largest first, with the smallest ones added up in the last row.
+pub fn langs(languages: &[Language]) -> String {
+    const TOP: u64 = 60;
+    const ROWS: usize = 7;
+    const ROW_HEIGHT: u64 = 26;
+    const SQUARES: u64 = 20;
+
+    let total: u64 = languages.iter().map(|language| language.size).sum();
+    let named = if languages.len() > ROWS {
+        ROWS - 1
+    } else {
+        languages.len()
+    };
+    let (named, rest) = languages.split_at(named);
+    let others = (!rest.is_empty()).then(|| Language {
+        name: format!("{} others", rest.len()),
+        color: None,
+        size: rest.iter().map(|language| language.size).sum(),
+    });
+
+    let mut body = String::new();
+    for (i, Language { name, color, size }) in named.iter().chain(&others).enumerate() {
+        let color = color.as_deref().unwrap_or("#8b949e");
+        let percent = 100.0 * *size as f64 / total as f64;
+        let y = TOP + ROW_HEIGHT * i as u64;
+        let baseline = y + 8;
+        body += &format!("<g fill=\"{color}\">\n");
+        body += &format!("<text class=\"language\" x=\"{LEFT}\" y=\"{baseline}\">{name}</text>\n");
+        for n in 0..SQUARES {
+            let x = 124 + PITCH * n;
+            body += &square(x, y, (SQUARES * size).saturating_sub(total * n), total);
+        }
+        body += &format!(
+            "<text class=\"percent\" x=\"370\" y=\"{baseline}\">{percent:.1}%</text>\n</g>\n"
+        );
+    }
+
+    let count = languages.len().to_string();
+    let unit = format!("{}%", 100 / SQUARES);
+    card(&count, "languages by size of code", &unit, &body)
+}
+
 fn card(total: &str, subject: &str, unit: &str, body: &str) -> String {
     CARD.replace("{{ total }}", total)
         .replace("{{ subject }}", subject)
@@ -100,6 +142,14 @@ fn group_digits(n: u64) -> String {
 mod tests {
     use super::*;
 
+    fn language(name: &str, size: u64) -> Language {
+        Language {
+            name: name.into(),
+            color: Some("#dea584".into()),
+            size,
+        }
+    }
+
     #[test]
     fn groups_digits_by_thousands() {
         assert_eq!(group_digits(0), "0");
@@ -125,6 +175,7 @@ mod tests {
             lines_changed: 3456,
             views: 4,
             repos: 5,
+            languages: Vec::new(),
         };
 
         let image = super::stats(&stats);
@@ -138,5 +189,23 @@ mod tests {
         // 1000 contributions fill 50 of the 54 squares of each year.
         assert_eq!(image.matches("class=\"empty\"").count(), 5 * 4);
         assert!(image.contains(">3,456</text>"));
+    }
+
+    #[test]
+    fn adds_up_the_smallest_languages() {
+        let sizes = [50, 20, 11, 8, 5, 3, 2, 1];
+        let languages: Vec<_> = sizes.iter().map(|&size| language("Rust", size)).collect();
+
+        let image = langs(&languages);
+        assert!(!image.contains("{{"));
+        assert!(image.contains(">8</tspan>"));
+        assert_eq!(image.matches(">Rust</text>").count(), 6);
+        assert!(image.contains(">2 others</text>"));
+        assert!(image.contains(">50.0%</text>"));
+        // 11 % is two squares of 5 % and less than half of a third one, 8 % one and more than half.
+        assert_eq!(image.matches("class=\"under-half\"").count(), 1);
+        assert_eq!(image.matches("class=\"over-half\"").count(), 3);
+
+        assert!(!langs(&languages[..7]).contains("others"));
     }
 }

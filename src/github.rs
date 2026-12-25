@@ -3,7 +3,7 @@
 //! The Actions log of a public repository is public too, so error messages must not name
 //! repositories: some of them are private.
 
-use std::{thread, time::Duration};
+use std::{cmp::Reverse, collections::BTreeMap, thread, time::Duration};
 
 use anyhow::{Context, Result, bail, ensure};
 use serde::{Deserialize, de::DeserializeOwned};
@@ -31,6 +31,7 @@ query {
         nameWithOwner
         stargazerCount
         forkCount
+        languages(first: 100) { edges { size node { name color } } }
       }
     }
   }
@@ -55,6 +56,14 @@ pub struct Stats {
     pub lines_changed: u64,
     pub views: u64,
     pub repos: u64,
+    /// Largest first.
+    pub languages: Vec<Language>,
+}
+
+pub struct Language {
+    pub name: String,
+    pub color: Option<String>,
+    pub size: u64,
 }
 
 #[derive(Deserialize)]
@@ -85,6 +94,24 @@ struct Repository {
     name_with_owner: String,
     stargazer_count: u64,
     fork_count: u64,
+    languages: Option<LanguageConnection>,
+}
+
+#[derive(Deserialize)]
+struct LanguageConnection {
+    edges: Option<Vec<LanguageEdge>>,
+}
+
+#[derive(Deserialize)]
+struct LanguageEdge {
+    size: u64,
+    node: LanguageNode,
+}
+
+#[derive(Deserialize)]
+struct LanguageNode {
+    name: String,
+    color: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -184,7 +211,21 @@ pub fn collect(token: &str) -> Result<Stats> {
         lines_changed,
         views,
         repos: repos.len() as u64,
+        languages: merge_languages(repos.into_iter()),
     })
+}
+
+fn merge_languages(repos: impl Iterator<Item = Repository>) -> Vec<Language> {
+    let mut merged = BTreeMap::new();
+    for LanguageEdge { size, node } in repos.filter_map(|repo| repo.languages?.edges).flatten() {
+        merged.entry(node.name).or_insert((node.color, 0)).1 += size;
+    }
+    let mut languages: Vec<_> = merged
+        .into_iter()
+        .map(|(name, (color, size))| Language { name, color, size })
+        .collect();
+    languages.sort_by_key(|language| Reverse(language.size));
+    languages
 }
 
 struct Client {
@@ -276,5 +317,36 @@ impl Client {
             thread::sleep(POLL_INTERVAL);
         }
         bail!("GitHub is still computing {} repositories", repos.len());
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn merges_languages_across_repositories() {
+        let repo = |languages: Value| -> Repository {
+            serde_json::from_value(json!({
+                "nameWithOwner": "me/repo",
+                "stargazerCount": 0,
+                "forkCount": 0,
+                "languages": languages,
+            }))
+            .unwrap()
+        };
+        let edge = |name: &str, size: u64| json!({ "size": size, "node": { "name": name, "color": "#dea584" } });
+
+        let merged = merge_languages(
+            [
+                repo(json!({ "edges": [edge("C", 30), edge("Rust", 20)] })),
+                repo(json!({ "edges": [edge("Rust", 25)] })),
+                repo(Value::Null),
+            ]
+            .into_iter(),
+        );
+
+        let sizes: Vec<_> = merged.iter().map(|l| (l.name.as_str(), l.size)).collect();
+        assert_eq!(sizes, [("Rust", 45), ("C", 30)]);
     }
 }

@@ -19,13 +19,13 @@
     }
 
     text { fill: var(--muted); }
-    .total, .value, .this-year text { fill: var(--text); }
+    .total, .value, .language, .this-year text { fill: var(--text); }
     .total { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
     .subject { font-size: 14px; }
     .value { font-size: 16px; font-weight: 600; }
-    .unit { text-anchor: end; }
+    .unit, .percent { text-anchor: end; }
     .year text, .this-year text { text-anchor: middle; }
-    .year text, .this-year text { font-variant-numeric: tabular-nums; }
+    .percent, .year text, .this-year text { font-variant-numeric: tabular-nums; }
 
     .square { fill: var(--muted); }
     .year { fill: var(--year); }
