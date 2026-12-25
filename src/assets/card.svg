@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="gh-dark-mode-only" width="390" height="242" viewBox="0 0 390 242">
+  <style>
+    /* The colours are GitHub's own, for text and for the contribution calendar. The dark ones
+       apply when the image is embedded with #gh-dark-mode-only. */
+    svg {
+      --text: #1f2328;
+      --muted: #59636e;
+      --empty: #eff2f5;
+      --year: #2da44e;
+      --this-year: #116329;
+      font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
+    svg:target {
+      --text: #f0f6fc;
+      --muted: #9198a1;
+      --empty: #151b23;
+      --year: #2ea043;
+      --this-year: #56d364;
+    }
+
+    text { fill: var(--muted); }
+    .total, .this-year text { fill: var(--text); }
+    .total { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
+    .subject { font-size: 14px; }
+    .unit { text-anchor: end; }
+    .year text, .this-year text { text-anchor: middle; }
+    .year text, .this-year text { font-variant-numeric: tabular-nums; }
+
+    .square { fill: var(--muted); }
+    .year { fill: var(--year); }
+    .this-year { fill: var(--this-year); }
+    .empty { fill: var(--empty); }
+    .under-half { opacity: 0.35; }
+    .over-half { opacity: 0.7; }
+  </style>
+  <defs><rect id="square" width="8" height="8" rx="2"/></defs>
+  <text x="20" y="40"><tspan class="total">{{ total }}</tspan><tspan class="subject" dx="8">{{ subject }}</tspan></text>
+  <text class="unit" x="357" y="40">{{ unit }} per</text>
+  <use href="#square" class="square" x="362" y="31"/>
+{{ body }}</svg>
