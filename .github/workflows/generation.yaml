@@ -37,7 +37,7 @@ jobs:
           git config --global user.name Binwalker
           git config --global user.email 43875771+genskyff@users.noreply.github.com
           git fetch
-          git switch generated || git switch -c generated
+          git switch -C generated origin/main
 
       - name: Generate
         env:
@@ -47,5 +47,5 @@ jobs:
       - name: Commit
         run: |
           git add .
-          git commit -m "ci: update generated image" || true
-          git push -u origin generated
+          git commit -m "ci: update generated image"
+          git push --force -u origin generated
