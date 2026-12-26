@@ -18,11 +18,12 @@ If GitHub does not return all of the data, the run fails and the previous images
 
 ## Setup
 
-1. Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new?name=waffle&administration=read) for **All repositories**. The link selects the one permission to add, **Administration: Read-only**, which the view counts need. Once the token expires, runs fail until you replace it.
-2. On your GitHub profile, turn on **Contribution settings** > **Private contributions**. Otherwise the token cannot count them.
-3. Add the token to the repository as an Actions secret named `ACCESS_TOKEN`.
-4. Run the **Generate Images** workflow.
-5. Embed the images, as at the top of this file.
+1. [Use this template](https://github.com/genskyff/waffle/generate) to create a public repository.
+2. Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new?name=waffle&administration=read) for **All repositories**. The link selects the one permission to add, **Administration: Read-only**, which the view counts need. Once the token expires, runs fail until you replace it.
+3. On your GitHub profile, turn on **Contribution settings** > **Private contributions**. Otherwise the token cannot count them.
+4. Add the token to the repository as an Actions secret named `ACCESS_TOKEN`.
+5. Run the **Generate Images** workflow.
+6. Embed the images, as at the top of this file, replacing `genskyff/waffle` with your own username and repository name.
 
 ## Run locally
 
