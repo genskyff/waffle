@@ -2,7 +2,7 @@
 
 use crate::github::{Language, Stats};
 
-const CARD: &str = include_str!("assets/card.svg");
+const CARD: &str = include_str!("../assets/card.svg");
 
 /// The left edge of the content, and the distance from one square to the next.
 const LEFT: u64 = 20;
