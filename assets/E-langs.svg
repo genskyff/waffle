@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="gh-dark-mode-only" width="390" height="242" viewBox="0 0 390 242">
+  <style>
+    svg {
+      --text: #1f2328;
+      --muted: #59636e;
+      --empty: #eff2f5;
+      --other: #afb8c1;
+      --l0: #dea584;
+      --l1: #3178c6;
+      --l2: #00add8;
+      --l3: #f05138;
+      --l4: #a97bff;
+      --l5: #41b883;
+      --other: #afb8c1;
+      font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
+    svg:target {
+      --text: #f0f6fc;
+      --muted: #9198a1;
+      --empty: #151b23;
+      --other: #768390;
+      --l0: #dea584;
+      --l1: #3178c6;
+      --l2: #00add8;
+      --l3: #f05138;
+      --l4: #a97bff;
+      --l5: #41b883;
+      --other: #768390;
+    }
+
+    .empty { fill: var(--empty); }
+    .other { fill: var(--other); }
+    .l0 { fill: var(--l0); }
+    .l1 { fill: var(--l1); }
+    .l2 { fill: var(--l2); }
+    .l3 { fill: var(--l3); }
+    .l4 { fill: var(--l4); }
+    .l5 { fill: var(--l5); }
+    .other { fill: var(--other); }
+    text { fill: var(--muted); }
+    .total, .value, .strong { fill: var(--text); }
+    .total { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
+    .subject { font-size: 14px; }
+    .value { font-size: 16px; font-weight: 600; }
+    .small { font-size: 10px; }
+    .middle { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .number { font-variant-numeric: tabular-nums; }
+    svg { --ink: #191919; --bar: #33332e; --less: #a9a9a1; --rule: #d7d7d1; --edge: #191919; }
+    svg:target { --ink: #f0f6fc; --bar: #9198a1; --less: #4d555e; --rule: #3d444d; --edge: #fffa00; }
+    .total { font-family: "DIN Alternate", Bahnschrift, "Roboto Condensed", sans-serif-condensed, sans-serif; font-size: 36px; letter-spacing: 0; }
+    .tag { font: 600 10px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; letter-spacing: 0.4px; }
+    .ink { fill: var(--ink); }
+    .bar { fill: var(--bar); }
+    .less { fill: var(--less); }
+    .rule { fill: var(--rule); }
+    .new { fill: #fffa00; }
+    .edged { fill: #fffa00; stroke: var(--edge); }
+
+  </style>
+<text x="20" y="40"><tspan class="total">49%</tspan><tspan class="subject" dx="8">Rust, last 90 days</tspan></text>
+
+<text class="tag end" x="370" y="40">BY COMMITS</text>
+<path class="ink" d="M20,51H370v2H20Z"/>
+<path class="new" d="M20,50h171.18v4H20Z"/>
+
+<text class="tag end" x="370" y="70">VS ALL TIME</text>
+<text class="strong" x="20" y="90">Rust</text>
+<path class="ink" d="M246.68,85H290v2H246.68Z"/>
+<path class="bar" d="M245.68,81h2v10h-2Z"/>
+<rect class="edged" x="286" y="82" width="8" height="8"/>
+<text class="strong end number" x="328" y="90">49%</text>
+<text class="end number" x="370" y="90">+12</text>
+<path class="rule" d="M20,97H370v1H20Z"/>
+<text class="strong" x="20" y="113">Swift</text>
+<path class="ink" d="M146.86,108H189.19v2H146.86Z"/>
+<path class="bar" d="M145.86,104h2v10h-2Z"/>
+<rect class="edged" x="185.19" y="105" width="8" height="8"/>
+<text class="strong end number" x="328" y="113">20%</text>
+<text class="end number" x="370" y="113">+12</text>
+<path class="rule" d="M20,120H370v1H20Z"/>
+<text class="strong" x="20" y="136">Go</text>
+<path class="rule" d="M168.82,131H165.71v2H168.82Z"/>
+<path class="bar" d="M167.82,127h2v10h-2Z"/>
+<rect class="bar" x="161.71" y="128" width="8" height="8"/>
+<text class="strong end number" x="328" y="136">14%</text>
+<text class="end number" x="370" y="136">±0</text>
+<path class="rule" d="M20,143H370v1H20Z"/>
+<text class="strong" x="20" y="159">Kotlin</text>
+<path class="rule" d="M142.72,154H141.55v2H142.72Z"/>
+<path class="bar" d="M141.72,150h2v10h-2Z"/>
+<rect class="bar" x="137.55" y="151" width="8" height="8"/>
+<text class="strong end number" x="328" y="159">7%</text>
+<text class="end number" x="370" y="159">±0</text>
+<path class="rule" d="M20,166H370v1H20Z"/>
+<text class="strong" x="20" y="182">TypeScript</text>
+<path class="rule" d="M205.76,177H136.93v2H205.76Z"/>
+<path class="bar" d="M204.76,173h2v10h-2Z"/>
+<rect class="bar" x="132.93" y="174" width="8" height="8"/>
+<text class="strong end number" x="328" y="182">5%</text>
+<text class="end number" x="370" y="182">−20</text>
+<path class="rule" d="M20,189H370v1H20Z"/>
+<text class="strong" x="20" y="205">Shell</text>
+<path class="rule" d="M127.96,200H128.02v2H127.96Z"/>
+<path class="bar" d="M126.96,196h2v10h-2Z"/>
+<rect class="bar" x="124.02" y="197" width="8" height="8"/>
+<text class="strong end number" x="328" y="205">3%</text>
+<text class="end number" x="370" y="205">±0</text>
+<path class="rule" d="M20,212H370v1H20Z"/>
+<text class="strong" x="20" y="228">Lua</text>
+<path class="ink" d="M121.49,223H124.96v2H121.49Z"/>
+<path class="bar" d="M120.49,219h2v10h-2Z"/>
+<rect class="edged" x="120.96" y="220" width="8" height="8"/>
+<text class="strong end number" x="328" y="228">2%</text>
+<text class="end number" x="370" y="228">+1</text>
+
+</svg>

@@ -1,0 +1,343 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="gh-dark-mode-only" width="390" height="242" viewBox="0 0 390 242">
+  <style>
+    svg {
+      --text: #1f2328;
+      --muted: #59636e;
+      --empty: #eff2f5;
+      --other: #afb8c1;
+      --l0: #dea584;
+      --l1: #3178c6;
+      --l2: #00add8;
+      --l3: #f05138;
+      --l4: #a97bff;
+      --l5: #41b883;
+      --other: #afb8c1;
+      font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
+    svg:target {
+      --text: #f0f6fc;
+      --muted: #9198a1;
+      --empty: #151b23;
+      --other: #768390;
+      --l0: #dea584;
+      --l1: #3178c6;
+      --l2: #00add8;
+      --l3: #f05138;
+      --l4: #a97bff;
+      --l5: #41b883;
+      --other: #768390;
+    }
+
+    .empty { fill: var(--empty); }
+    .other { fill: var(--other); }
+    .l0 { fill: var(--l0); }
+    .l1 { fill: var(--l1); }
+    .l2 { fill: var(--l2); }
+    .l3 { fill: var(--l3); }
+    .l4 { fill: var(--l4); }
+    .l5 { fill: var(--l5); }
+    .other { fill: var(--other); }
+    text { fill: var(--muted); }
+    .total, .value, .strong { fill: var(--text); }
+    .total { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
+    .subject { font-size: 14px; }
+    .value { font-size: 16px; font-weight: 600; }
+    .small { font-size: 10px; }
+    .middle { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .number { font-variant-numeric: tabular-nums; }
+    .s1 { opacity: 0.4; }
+    .s2 { opacity: 0.62; }
+    .s3 { opacity: 0.82; }
+
+  </style>
+<text x="20" y="40"><tspan class="total">7,555</tspan><tspan class="subject" dx="8">commits since 2019</tspan></text>
+
+<defs><rect id="square" width="8" height="8" rx="2"/></defs>
+<text class="end" x="357" y="40">1 week per</text>
+<use href="#square" fill="var(--muted)" x="362" y="31"/>
+
+<text class="middle number" x="49" y="66">702</text>
+<use href="#square" class="l2 s2" x="20" y="72"/>
+<use href="#square" class="l2 s2" x="30" y="72"/>
+<use href="#square" class="l2 s2" x="40" y="72"/>
+<use href="#square" class="l2 s2" x="50" y="72"/>
+<use href="#square" class="l2 s2" x="60" y="72"/>
+<use href="#square" class="l1 s2" x="70" y="72"/>
+<use href="#square" class="l0 s2" x="20" y="82"/>
+<use href="#square" class="l1 s2" x="30" y="82"/>
+<use href="#square" class="l1 s2" x="40" y="82"/>
+<use href="#square" class="l1 s3" x="50" y="82"/>
+<use href="#square" class="l1 s3" x="60" y="82"/>
+<use href="#square" class="l1 s3" x="70" y="82"/>
+<use href="#square" class="l1 s4" x="20" y="92"/>
+<use href="#square" class="l1 s2" x="30" y="92"/>
+<use href="#square" class="l1 s3" x="40" y="92"/>
+<use href="#square" class="l1 s4" x="50" y="92"/>
+<use href="#square" class="l2 s3" x="60" y="92"/>
+<use href="#square" class="l2 s2" x="70" y="92"/>
+<use href="#square" class="l2 s1" x="20" y="102"/>
+<use href="#square" class="l2 s2" x="30" y="102"/>
+<use href="#square" class="l2 s2" x="40" y="102"/>
+<use href="#square" class="l2 s2" x="50" y="102"/>
+<use href="#square" class="l2 s2" x="60" y="102"/>
+<use href="#square" class="l2 s2" x="70" y="102"/>
+<use href="#square" class="l0 s2" x="20" y="112"/>
+<use href="#square" class="l2 s2" x="30" y="112"/>
+<use href="#square" class="l0 s1" x="40" y="112"/>
+<use href="#square" class="l0 s1" x="50" y="112"/>
+<use href="#square" class="l0 s1" x="60" y="112"/>
+<use href="#square" class="l0 s1" x="70" y="112"/>
+<use href="#square" class="empty" x="20" y="122"/>
+<use href="#square" class="empty" x="30" y="122"/>
+<use href="#square" class="l0 s1" x="40" y="122"/>
+<use href="#square" class="l0 s1" x="50" y="122"/>
+<use href="#square" class="l0 s1" x="60" y="122"/>
+<use href="#square" class="l5 s2" x="70" y="122"/>
+<use href="#square" class="l5 s2" x="20" y="132"/>
+<use href="#square" class="l5 s3" x="30" y="132"/>
+<use href="#square" class="l1 s1" x="40" y="132"/>
+<use href="#square" class="l5 s2" x="50" y="132"/>
+<use href="#square" class="l1 s2" x="60" y="132"/>
+<use href="#square" class="l1 s3" x="70" y="132"/>
+<use href="#square" class="l1 s2" x="20" y="142"/>
+<use href="#square" class="l1 s2" x="30" y="142"/>
+<use href="#square" class="l1 s3" x="40" y="142"/>
+<use href="#square" class="l1 s3" x="50" y="142"/>
+<use href="#square" class="l1 s4" x="60" y="142"/>
+<use href="#square" class="l1 s3" x="70" y="142"/>
+<use href="#square" class="l1 s3" x="20" y="152"/>
+<use href="#square" class="other s3" x="30" y="152"/>
+<use href="#square" class="l1 s4" x="40" y="152"/>
+<use href="#square" class="empty" x="50" y="152"/>
+<text class="middle number" x="49" y="176">2022</text>
+<text class="middle number" x="122" y="66">927</text>
+<use href="#square" class="empty" x="93" y="72"/>
+<use href="#square" class="l2 s3" x="103" y="72"/>
+<use href="#square" class="l2 s2" x="113" y="72"/>
+<use href="#square" class="l2 s3" x="123" y="72"/>
+<use href="#square" class="l2 s4" x="133" y="72"/>
+<use href="#square" class="l2 s3" x="143" y="72"/>
+<use href="#square" class="l2 s3" x="93" y="82"/>
+<use href="#square" class="l2 s3" x="103" y="82"/>
+<use href="#square" class="l2 s3" x="113" y="82"/>
+<use href="#square" class="l2 s3" x="123" y="82"/>
+<use href="#square" class="l0 s3" x="133" y="82"/>
+<use href="#square" class="l0 s3" x="143" y="82"/>
+<use href="#square" class="l0 s3" x="93" y="92"/>
+<use href="#square" class="l0 s3" x="103" y="92"/>
+<use href="#square" class="l0 s4" x="113" y="92"/>
+<use href="#square" class="l0 s3" x="123" y="92"/>
+<use href="#square" class="l0 s2" x="133" y="92"/>
+<use href="#square" class="l0 s3" x="143" y="92"/>
+<use href="#square" class="l0 s3" x="93" y="102"/>
+<use href="#square" class="l0 s3" x="103" y="102"/>
+<use href="#square" class="l0 s3" x="113" y="102"/>
+<use href="#square" class="l5 s3" x="123" y="102"/>
+<use href="#square" class="l5 s2" x="133" y="102"/>
+<use href="#square" class="l5 s4" x="143" y="102"/>
+<use href="#square" class="l1 s3" x="93" y="112"/>
+<use href="#square" class="l1 s3" x="103" y="112"/>
+<use href="#square" class="empty" x="113" y="112"/>
+<use href="#square" class="l1 s2" x="123" y="112"/>
+<use href="#square" class="l1 s2" x="133" y="112"/>
+<use href="#square" class="l1 s3" x="143" y="112"/>
+<use href="#square" class="l1 s3" x="93" y="122"/>
+<use href="#square" class="l1 s2" x="103" y="122"/>
+<use href="#square" class="empty" x="113" y="122"/>
+<use href="#square" class="l1 s1" x="123" y="122"/>
+<use href="#square" class="l1 s2" x="133" y="122"/>
+<use href="#square" class="l1 s4" x="143" y="122"/>
+<use href="#square" class="l1 s3" x="93" y="132"/>
+<use href="#square" class="l1 s3" x="103" y="132"/>
+<use href="#square" class="l1 s3" x="113" y="132"/>
+<use href="#square" class="l4 s3" x="123" y="132"/>
+<use href="#square" class="l4 s3" x="133" y="132"/>
+<use href="#square" class="l4 s3" x="143" y="132"/>
+<use href="#square" class="l4 s3" x="93" y="142"/>
+<use href="#square" class="l4 s3" x="103" y="142"/>
+<use href="#square" class="l4 s3" x="113" y="142"/>
+<use href="#square" class="l0 s3" x="123" y="142"/>
+<use href="#square" class="l0 s3" x="133" y="142"/>
+<use href="#square" class="l0 s3" x="143" y="142"/>
+<use href="#square" class="l0 s2" x="93" y="152"/>
+<use href="#square" class="l0 s2" x="103" y="152"/>
+<use href="#square" class="l0 s2" x="113" y="152"/>
+<use href="#square" class="empty" x="123" y="152"/>
+<use href="#square" class="l0 s2" x="133" y="152"/>
+<text class="middle number" x="122" y="176">2023</text>
+<text class="middle number" x="195" y="66">1,218</text>
+<use href="#square" class="l0 s3" x="166" y="72"/>
+<use href="#square" class="l0 s4" x="176" y="72"/>
+<use href="#square" class="l1 s4" x="186" y="72"/>
+<use href="#square" class="l1 s3" x="196" y="72"/>
+<use href="#square" class="l1 s3" x="206" y="72"/>
+<use href="#square" class="l1 s3" x="216" y="72"/>
+<use href="#square" class="l1 s4" x="166" y="82"/>
+<use href="#square" class="l1 s4" x="176" y="82"/>
+<use href="#square" class="l1 s3" x="186" y="82"/>
+<use href="#square" class="l5 s3" x="196" y="82"/>
+<use href="#square" class="l3 s4" x="206" y="82"/>
+<use href="#square" class="l0 s3" x="216" y="82"/>
+<use href="#square" class="l0 s3" x="166" y="92"/>
+<use href="#square" class="l0 s4" x="176" y="92"/>
+<use href="#square" class="l0 s4" x="186" y="92"/>
+<use href="#square" class="l0 s4" x="196" y="92"/>
+<use href="#square" class="l0 s4" x="206" y="92"/>
+<use href="#square" class="l0 s3" x="216" y="92"/>
+<use href="#square" class="l0 s4" x="166" y="102"/>
+<use href="#square" class="l0 s3" x="176" y="102"/>
+<use href="#square" class="l0 s3" x="186" y="102"/>
+<use href="#square" class="l0 s3" x="196" y="102"/>
+<use href="#square" class="l0 s3" x="206" y="102"/>
+<use href="#square" class="l0 s3" x="216" y="102"/>
+<use href="#square" class="l0 s4" x="166" y="112"/>
+<use href="#square" class="l0 s2" x="176" y="112"/>
+<use href="#square" class="l0 s3" x="186" y="112"/>
+<use href="#square" class="l0 s2" x="196" y="112"/>
+<use href="#square" class="l2 s2" x="206" y="112"/>
+<use href="#square" class="l2 s3" x="216" y="112"/>
+<use href="#square" class="empty" x="166" y="122"/>
+<use href="#square" class="empty" x="176" y="122"/>
+<use href="#square" class="l2 s3" x="186" y="122"/>
+<use href="#square" class="l2 s2" x="196" y="122"/>
+<use href="#square" class="l2 s4" x="206" y="122"/>
+<use href="#square" class="l2 s2" x="216" y="122"/>
+<use href="#square" class="l4 s3" x="166" y="132"/>
+<use href="#square" class="l4 s3" x="176" y="132"/>
+<use href="#square" class="l4 s2" x="186" y="132"/>
+<use href="#square" class="l4 s4" x="196" y="132"/>
+<use href="#square" class="l4 s4" x="206" y="132"/>
+<use href="#square" class="l4 s3" x="216" y="132"/>
+<use href="#square" class="l4 s3" x="166" y="142"/>
+<use href="#square" class="l4 s4" x="176" y="142"/>
+<use href="#square" class="l4 s4" x="186" y="142"/>
+<use href="#square" class="l1 s3" x="196" y="142"/>
+<use href="#square" class="l1 s4" x="206" y="142"/>
+<use href="#square" class="l1 s2" x="216" y="142"/>
+<use href="#square" class="l0 s3" x="166" y="152"/>
+<use href="#square" class="l0 s4" x="176" y="152"/>
+<use href="#square" class="l0 s3" x="186" y="152"/>
+<use href="#square" class="empty" x="196" y="152"/>
+<text class="middle number" x="195" y="176">2024</text>
+<text class="middle number" x="268" y="66">1,568</text>
+<use href="#square" class="l0 s4" x="239" y="72"/>
+<use href="#square" class="l0 s4" x="249" y="72"/>
+<use href="#square" class="l0 s4" x="259" y="72"/>
+<use href="#square" class="l0 s4" x="269" y="72"/>
+<use href="#square" class="l0 s4" x="279" y="72"/>
+<use href="#square" class="l0 s4" x="289" y="72"/>
+<use href="#square" class="l0 s4" x="239" y="82"/>
+<use href="#square" class="l0 s3" x="249" y="82"/>
+<use href="#square" class="l0 s4" x="259" y="82"/>
+<use href="#square" class="l0 s3" x="269" y="82"/>
+<use href="#square" class="l2 s3" x="279" y="82"/>
+<use href="#square" class="l2 s3" x="289" y="82"/>
+<use href="#square" class="l2 s3" x="239" y="92"/>
+<use href="#square" class="l2 s4" x="249" y="92"/>
+<use href="#square" class="l0 s4" x="259" y="92"/>
+<use href="#square" class="l2 s4" x="269" y="92"/>
+<use href="#square" class="other s3" x="279" y="92"/>
+<use href="#square" class="empty" x="289" y="92"/>
+<use href="#square" class="other s4" x="239" y="102"/>
+<use href="#square" class="l3 s4" x="249" y="102"/>
+<use href="#square" class="l3 s4" x="259" y="102"/>
+<use href="#square" class="l3 s4" x="269" y="102"/>
+<use href="#square" class="l3 s4" x="279" y="102"/>
+<use href="#square" class="l3 s4" x="289" y="102"/>
+<use href="#square" class="l3 s4" x="239" y="112"/>
+<use href="#square" class="l3 s4" x="249" y="112"/>
+<use href="#square" class="l3 s3" x="259" y="112"/>
+<use href="#square" class="l3 s3" x="269" y="112"/>
+<use href="#square" class="l3 s3" x="279" y="112"/>
+<use href="#square" class="l3 s4" x="289" y="112"/>
+<use href="#square" class="l0 s2" x="239" y="122"/>
+<use href="#square" class="empty" x="249" y="122"/>
+<use href="#square" class="l0 s2" x="259" y="122"/>
+<use href="#square" class="l0 s3" x="269" y="122"/>
+<use href="#square" class="l0 s3" x="279" y="122"/>
+<use href="#square" class="l4 s3" x="289" y="122"/>
+<use href="#square" class="l0 s3" x="239" y="132"/>
+<use href="#square" class="l4 s3" x="249" y="132"/>
+<use href="#square" class="l4 s3" x="259" y="132"/>
+<use href="#square" class="l4 s4" x="269" y="132"/>
+<use href="#square" class="l1 s4" x="279" y="132"/>
+<use href="#square" class="l1 s4" x="289" y="132"/>
+<use href="#square" class="l1 s4" x="239" y="142"/>
+<use href="#square" class="l1 s4" x="249" y="142"/>
+<use href="#square" class="l1 s3" x="259" y="142"/>
+<use href="#square" class="l1 s4" x="269" y="142"/>
+<use href="#square" class="l1 s4" x="279" y="142"/>
+<use href="#square" class="l1 s4" x="289" y="142"/>
+<use href="#square" class="l1 s4" x="239" y="152"/>
+<use href="#square" class="l1 s4" x="249" y="152"/>
+<use href="#square" class="other s4" x="259" y="152"/>
+<use href="#square" class="empty" x="269" y="152"/>
+<text class="middle number" x="268" y="176">2025</text>
+<text class="middle number strong" x="341" y="66">1,965</text>
+<use href="#square" class="l0 s4" x="312" y="72"/>
+<use href="#square" class="l0 s4" x="322" y="72"/>
+<use href="#square" class="l0 s4" x="332" y="72"/>
+<use href="#square" class="l0 s4" x="342" y="72"/>
+<use href="#square" class="l0 s4" x="352" y="72"/>
+<use href="#square" class="l0 s4" x="362" y="72"/>
+<use href="#square" class="l0 s4" x="312" y="82"/>
+<use href="#square" class="l0 s4" x="322" y="82"/>
+<use href="#square" class="l0 s4" x="332" y="82"/>
+<use href="#square" class="l0 s4" x="342" y="82"/>
+<use href="#square" class="l0 s4" x="352" y="82"/>
+<use href="#square" class="l0 s4" x="362" y="82"/>
+<use href="#square" class="l0 s4" x="312" y="92"/>
+<use href="#square" class="l3 s4" x="322" y="92"/>
+<use href="#square" class="l3 s4" x="332" y="92"/>
+<use href="#square" class="l1 s4" x="342" y="92"/>
+<use href="#square" class="l3 s4" x="352" y="92"/>
+<use href="#square" class="l1 s4" x="362" y="92"/>
+<use href="#square" class="l1 s4" x="312" y="102"/>
+<use href="#square" class="l1 s4" x="322" y="102"/>
+<use href="#square" class="l1 s4" x="332" y="102"/>
+<use href="#square" class="l1 s3" x="342" y="102"/>
+<use href="#square" class="l1 s4" x="352" y="102"/>
+<use href="#square" class="l4 s4" x="362" y="102"/>
+<use href="#square" class="l4 s4" x="312" y="112"/>
+<use href="#square" class="l4 s4" x="322" y="112"/>
+<use href="#square" class="l4 s4" x="332" y="112"/>
+<use href="#square" class="l4 s3" x="342" y="112"/>
+<use href="#square" class="l0 s3" x="352" y="112"/>
+<use href="#square" class="l0 s2" x="362" y="112"/>
+<use href="#square" class="l0 s3" x="312" y="122"/>
+<use href="#square" class="l0 s2" x="322" y="122"/>
+<use href="#square" class="empty" x="332" y="122"/>
+<use href="#square" class="l0 s2" x="342" y="122"/>
+<use href="#square" class="l0 s2" x="352" y="122"/>
+<use href="#square" class="l3 s4" x="362" y="122"/>
+<use href="#square" class="l3 s4" x="312" y="132"/>
+<use href="#square" class="l3 s4" x="322" y="132"/>
+<use href="#square" class="l3 s4" x="332" y="132"/>
+<use href="#square" class="l3 s4" x="342" y="132"/>
+<use href="#square" class="l3 s4" x="352" y="132"/>
+<use href="#square" class="l3 s4" x="362" y="132"/>
+<use href="#square" class="l2 s4" x="312" y="142"/>
+<use href="#square" class="l0 s4" x="322" y="142"/>
+<use href="#square" class="l0 s4" x="332" y="142"/>
+<use href="#square" class="l0 s4" x="342" y="142"/>
+<use href="#square" class="l0 s4" x="352" y="142"/>
+<use href="#square" class="l0 s4" x="362" y="142"/>
+<use href="#square" class="l0 s4" x="312" y="152"/>
+<use href="#square" class="l0 s4" x="322" y="152"/>
+<use href="#square" class="l0 s4" x="332" y="152"/>
+<use href="#square" class="empty" x="342" y="152"/>
+<text class="middle number strong" x="341" y="176">2026</text>
+<text class="value" x="20" y="208">1,291,807</text>
+<text x="20" y="224">lines changed</text>
+<text class="value" x="117" y="208">24</text>
+<text x="117" y="224">repositories</text>
+<text class="value" x="203" y="208">2,441</text>
+<text x="203" y="224">stars</text>
+<text class="value" x="253" y="208">214</text>
+<text x="253" y="224">forks</text>
+<text class="value" x="301" y="208">1,628</text>
+<text x="301" y="224">14-day views</text>
+
+
+</svg>

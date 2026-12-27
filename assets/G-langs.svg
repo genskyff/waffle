@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="gh-dark-mode-only" width="390" height="242" viewBox="0 0 390 242">
+  <style>
+    svg {
+      --text: #1f2328;
+      --muted: #59636e;
+      --empty: #eff2f5;
+      --other: #afb8c1;
+      --l0: #dea584;
+      --l1: #3178c6;
+      --l2: #00add8;
+      --l3: #f05138;
+      --l4: #a97bff;
+      --l5: #41b883;
+      --other: #afb8c1;
+      font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
+    svg:target {
+      --text: #f0f6fc;
+      --muted: #9198a1;
+      --empty: #151b23;
+      --other: #768390;
+      --l0: #dea584;
+      --l1: #3178c6;
+      --l2: #00add8;
+      --l3: #f05138;
+      --l4: #a97bff;
+      --l5: #41b883;
+      --other: #768390;
+    }
+
+    .empty { fill: var(--empty); }
+    .other { fill: var(--other); }
+    .l0 { fill: var(--l0); }
+    .l1 { fill: var(--l1); }
+    .l2 { fill: var(--l2); }
+    .l3 { fill: var(--l3); }
+    .l4 { fill: var(--l4); }
+    .l5 { fill: var(--l5); }
+    .other { fill: var(--other); }
+    text { fill: var(--muted); }
+    .total, .value, .strong { fill: var(--text); }
+    .total { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
+    .subject { font-size: 14px; }
+    .value { font-size: 16px; font-weight: 600; }
+    .small { font-size: 10px; }
+    .middle { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .number { font-variant-numeric: tabular-nums; }
+
+  </style>
+<text class="total" x="20" y="46">14</text>
+<text class="subject" x="20" y="66">languages by size</text>
+
+<circle class="l0" cx="24" cy="94" r="4"/>
+<text class="strong" x="34" y="98">Rust</text>
+<text class="end number" x="146" y="98">35.8%</text>
+<circle class="l1" cx="24" cy="115" r="4"/>
+<text class="strong" x="34" y="119">TypeScript</text>
+<text class="end number" x="146" y="119">23.5%</text>
+<circle class="l2" cx="24" cy="136" r="4"/>
+<text class="strong" x="34" y="140">Go</text>
+<text class="end number" x="146" y="140">13.6%</text>
+<circle class="l3" cx="24" cy="157" r="4"/>
+<text class="strong" x="34" y="161">Swift</text>
+<text class="end number" x="146" y="161">9.8%</text>
+<circle class="l4" cx="24" cy="178" r="4"/>
+<text class="strong" x="34" y="182">Kotlin</text>
+<text class="end number" x="146" y="182">7.7%</text>
+<circle class="l5" cx="24" cy="199" r="4"/>
+<text class="strong" x="34" y="203">Vue</text>
+<text class="end number" x="146" y="203">5.5%</text>
+<circle class="other" cx="24" cy="220" r="4"/>
+<text class="strong" x="34" y="224">8 others</text>
+<text class="end number" x="146" y="224">4.0%</text>
+<g transform="translate(272 121)">
+<circle r="35.92" fill="none" stroke="var(--l0)" stroke-width="39.85" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-89.25)"/>
+<circle r="59.75" fill="none" stroke="var(--l1)" stroke-width="7.8" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-89.25)"/>
+<circle r="67.38" fill="none" stroke="var(--l2)" stroke-width="7.48" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-89.25)"/>
+<circle r="71.12" fill="none" stroke="var(--l3)" stroke-width="0" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-89.25)"/>
+<circle r="71.12" fill="none" stroke="var(--l4)" stroke-width="0" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-89.25)"/>
+<circle r="71.19" fill="none" stroke="var(--l5)" stroke-width="0.14" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-89.25)"/>
+<circle r="72.47" fill="none" stroke="var(--other)" stroke-width="2.43" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-89.25)"/>
+<circle r="35.44" fill="none" stroke="var(--l0)" stroke-width="38.88" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-59.25)"/>
+<circle r="59.12" fill="none" stroke="var(--l1)" stroke-width="8.48" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-59.25)"/>
+<circle r="66.85" fill="none" stroke="var(--l2)" stroke-width="6.97" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-59.25)"/>
+<circle r="70.33" fill="none" stroke="var(--l3)" stroke-width="0" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-59.25)"/>
+<circle r="70.33" fill="none" stroke="var(--l4)" stroke-width="0" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-59.25)"/>
+<circle r="72.37" fill="none" stroke="var(--l5)" stroke-width="4.08" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-59.25)"/>
+<circle r="75.1" fill="none" stroke="var(--other)" stroke-width="1.38" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-59.25)"/>
+<circle r="36.56" fill="none" stroke="var(--l0)" stroke-width="41.11" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-29.25)"/>
+<circle r="61.52" fill="none" stroke="var(--l1)" stroke-width="8.83" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-29.25)"/>
+<circle r="69.62" fill="none" stroke="var(--l2)" stroke-width="7.36" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-29.25)"/>
+<circle r="75.28" fill="none" stroke="var(--l3)" stroke-width="3.96" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-29.25)"/>
+<circle r="77.26" fill="none" stroke="var(--l4)" stroke-width="0" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-29.25)"/>
+<circle r="78.55" fill="none" stroke="var(--l5)" stroke-width="2.59" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-29.25)"/>
+<circle r="80.77" fill="none" stroke="var(--other)" stroke-width="1.84" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(-29.25)"/>
+<circle r="36.67" fill="none" stroke="var(--l0)" stroke-width="41.34" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(0.75)"/>
+<circle r="61.84" fill="none" stroke="var(--l1)" stroke-width="8.99" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(0.75)"/>
+<circle r="70.16" fill="none" stroke="var(--l2)" stroke-width="7.66" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(0.75)"/>
+<circle r="76.21" fill="none" stroke="var(--l3)" stroke-width="4.44" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(0.75)"/>
+<circle r="78.43" fill="none" stroke="var(--l4)" stroke-width="0" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(0.75)"/>
+<circle r="78.56" fill="none" stroke="var(--l5)" stroke-width="0.25" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(0.75)"/>
+<circle r="79.81" fill="none" stroke="var(--other)" stroke-width="2.26" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(0.75)"/>
+<circle r="30.9" fill="none" stroke="var(--l0)" stroke-width="29.8" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(30.75)"/>
+<circle r="52.68" fill="none" stroke="var(--l1)" stroke-width="13.76" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(30.75)"/>
+<circle r="61.84" fill="none" stroke="var(--l2)" stroke-width="4.56" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(30.75)"/>
+<circle r="67.35" fill="none" stroke="var(--l3)" stroke-width="6.45" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(30.75)"/>
+<circle r="70.9" fill="none" stroke="var(--l4)" stroke-width="0.64" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(30.75)"/>
+<circle r="71.72" fill="none" stroke="var(--l5)" stroke-width="1.01" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(30.75)"/>
+<circle r="73.47" fill="none" stroke="var(--other)" stroke-width="2.48" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(30.75)"/>
+<circle r="29.25" fill="none" stroke="var(--l0)" stroke-width="26.49" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(60.75)"/>
+<circle r="48.09" fill="none" stroke="var(--l1)" stroke-width="11.2" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(60.75)"/>
+<circle r="55.61" fill="none" stroke="var(--l2)" stroke-width="3.83" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(60.75)"/>
+<circle r="63.2" fill="none" stroke="var(--l3)" stroke-width="11.35" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(60.75)"/>
+<circle r="71.66" fill="none" stroke="var(--l4)" stroke-width="5.57" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(60.75)"/>
+<circle r="75.57" fill="none" stroke="var(--l5)" stroke-width="2.24" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(60.75)"/>
+<circle r="78.25" fill="none" stroke="var(--other)" stroke-width="3.12" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(60.75)"/>
+<circle r="27.42" fill="none" stroke="var(--l0)" stroke-width="22.85" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(90.75)"/>
+<circle r="42.72" fill="none" stroke="var(--l1)" stroke-width="7.74" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(90.75)"/>
+<circle r="48.64" fill="none" stroke="var(--l2)" stroke-width="4.11" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(90.75)"/>
+<circle r="53.03" fill="none" stroke="var(--l3)" stroke-width="4.67" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(90.75)"/>
+<circle r="57.27" fill="none" stroke="var(--l4)" stroke-width="3.79" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(90.75)"/>
+<circle r="59.2" fill="none" stroke="var(--l5)" stroke-width="0.08" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(90.75)"/>
+<circle r="60.21" fill="none" stroke="var(--other)" stroke-width="1.93" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(90.75)"/>
+<circle r="25.98" fill="none" stroke="var(--l0)" stroke-width="19.95" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(120.75)"/>
+<circle r="38.14" fill="none" stroke="var(--l1)" stroke-width="4.38" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(120.75)"/>
+<circle r="41.88" fill="none" stroke="var(--l2)" stroke-width="3.1" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(120.75)"/>
+<circle r="43.78" fill="none" stroke="var(--l3)" stroke-width="0.69" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(120.75)"/>
+<circle r="44.58" fill="none" stroke="var(--l4)" stroke-width="0.91" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(120.75)"/>
+<circle r="45.14" fill="none" stroke="var(--l5)" stroke-width="0.21" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(120.75)"/>
+<circle r="45.57" fill="none" stroke="var(--other)" stroke-width="0.63" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(120.75)"/>
+<circle r="27.38" fill="none" stroke="var(--l0)" stroke-width="22.75" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(150.75)"/>
+<circle r="44.58" fill="none" stroke="var(--l1)" stroke-width="11.66" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(150.75)"/>
+<circle r="52.73" fill="none" stroke="var(--l2)" stroke-width="4.64" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(150.75)"/>
+<circle r="59.83" fill="none" stroke="var(--l3)" stroke-width="9.54" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(150.75)"/>
+<circle r="67.26" fill="none" stroke="var(--l4)" stroke-width="5.33" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(150.75)"/>
+<circle r="71.12" fill="none" stroke="var(--l5)" stroke-width="2.38" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(150.75)"/>
+<circle r="73.1" fill="none" stroke="var(--other)" stroke-width="1.58" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(150.75)"/>
+<circle r="26.58" fill="none" stroke="var(--l0)" stroke-width="21.17" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(180.75)"/>
+<circle r="46.98" fill="none" stroke="var(--l1)" stroke-width="19.62" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(180.75)"/>
+<circle r="58.99" fill="none" stroke="var(--l2)" stroke-width="4.4" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(180.75)"/>
+<circle r="64.22" fill="none" stroke="var(--l3)" stroke-width="6.06" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(180.75)"/>
+<circle r="73.82" fill="none" stroke="var(--l4)" stroke-width="13.14" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(180.75)"/>
+<circle r="80.78" fill="none" stroke="var(--l5)" stroke-width="0.78" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(180.75)"/>
+<circle r="82.16" fill="none" stroke="var(--other)" stroke-width="1.99" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(180.75)"/>
+<circle r="34.02" fill="none" stroke="var(--l0)" stroke-width="36.03" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(210.75)"/>
+<circle r="62.54" fill="none" stroke="var(--l1)" stroke-width="21.01" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(210.75)"/>
+<circle r="75.37" fill="none" stroke="var(--l2)" stroke-width="4.65" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(210.75)"/>
+<circle r="78.37" fill="none" stroke="var(--l3)" stroke-width="1.35" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(210.75)"/>
+<circle r="82.36" fill="none" stroke="var(--l4)" stroke-width="6.63" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(210.75)"/>
+<circle r="85.67" fill="none" stroke="var(--l5)" stroke-width="0" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(210.75)"/>
+<circle r="86.83" fill="none" stroke="var(--other)" stroke-width="2.33" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(210.75)"/>
+<circle r="34.92" fill="none" stroke="var(--l0)" stroke-width="37.85" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(240.75)"/>
+<circle r="59.08" fill="none" stroke="var(--l1)" stroke-width="10.46" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(240.75)"/>
+<circle r="65.11" fill="none" stroke="var(--l2)" stroke-width="1.6" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(240.75)"/>
+<circle r="65.9" fill="none" stroke="var(--l3)" stroke-width="0" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(240.75)"/>
+<circle r="66.7" fill="none" stroke="var(--l4)" stroke-width="1.59" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(240.75)"/>
+<circle r="67.5" fill="none" stroke="var(--l5)" stroke-width="0" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(240.75)"/>
+<circle r="69.9" fill="none" stroke="var(--other)" stroke-width="4.81" pathLength="360" stroke-dasharray="28.5 360" transform="rotate(240.75)"/>
+
+<text class="small middle" transform="rotate(15) translate(0 -95) rotate(-15)" y="3.5">J</text>
+<text class="small middle" transform="rotate(45) translate(0 -95) rotate(-45)" y="3.5">F</text>
+<text class="small middle" transform="rotate(75) translate(0 -95) rotate(-75)" y="3.5">M</text>
+<text class="small middle" transform="rotate(105) translate(0 -95) rotate(-105)" y="3.5">A</text>
+<text class="small middle" transform="rotate(135) translate(0 -95) rotate(-135)" y="3.5">M</text>
+<text class="small middle" transform="rotate(165) translate(0 -95) rotate(-165)" y="3.5">J</text>
+<text class="small middle" transform="rotate(195) translate(0 -95) rotate(-195)" y="3.5">J</text>
+<text class="small middle" transform="rotate(225) translate(0 -95) rotate(-225)" y="3.5">A</text>
+<text class="small middle" transform="rotate(255) translate(0 -95) rotate(-255)" y="3.5">S</text>
+<text class="small middle" transform="rotate(285) translate(0 -95) rotate(-285)" y="3.5">O</text>
+<text class="small middle" transform="rotate(315) translate(0 -95) rotate(-315)" y="3.5">N</text>
+<text class="small middle" transform="rotate(345) translate(0 -95) rotate(-345)" y="3.5">D</text>
+</g>
+<text class="small end" x="370" y="17">commits by month</text>
+
+</svg>

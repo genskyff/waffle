@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="gh-dark-mode-only" width="390" height="242" viewBox="0 0 390 242">
+  <style>
+    svg {
+      --text: #1f2328;
+      --muted: #59636e;
+      --empty: #eff2f5;
+      --other: #afb8c1;
+      --l0: #dea584;
+      --l1: #3178c6;
+      --l2: #00add8;
+      --l3: #f05138;
+      --l4: #a97bff;
+      --l5: #41b883;
+      --other: #afb8c1;
+      font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
+    svg:target {
+      --text: #f0f6fc;
+      --muted: #9198a1;
+      --empty: #151b23;
+      --other: #768390;
+      --l0: #dea584;
+      --l1: #3178c6;
+      --l2: #00add8;
+      --l3: #f05138;
+      --l4: #a97bff;
+      --l5: #41b883;
+      --other: #768390;
+    }
+
+    .empty { fill: var(--empty); }
+    .other { fill: var(--other); }
+    .l0 { fill: var(--l0); }
+    .l1 { fill: var(--l1); }
+    .l2 { fill: var(--l2); }
+    .l3 { fill: var(--l3); }
+    .l4 { fill: var(--l4); }
+    .l5 { fill: var(--l5); }
+    .other { fill: var(--other); }
+    text { fill: var(--muted); }
+    .total, .value, .strong { fill: var(--text); }
+    .total { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
+    .subject { font-size: 14px; }
+    .value { font-size: 16px; font-weight: 600; }
+    .small { font-size: 10px; }
+    .middle { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .number { font-variant-numeric: tabular-nums; }
+
+  </style>
+<text x="20" y="40"><tspan class="total">14</tspan><tspan class="subject" dx="8">languages by size of code</tspan></text>
+
+
+<linearGradient id="other" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="113" y2="219"><stop stop-color="var(--other)" stop-opacity="0.9"/><stop offset="1" stop-color="var(--other)" stop-opacity="0.35"/></linearGradient>
+<path fill="url(#other)" stroke="var(--other)" d="M107.01,219A19.99,19.99 0 0 1 146.99,219H127Z"/>
+<linearGradient id="l5" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="113" y2="219"><stop stop-color="var(--l5)" stop-opacity="0.9"/><stop offset="1" stop-color="var(--l5)" stop-opacity="0.35"/></linearGradient>
+<path fill="url(#l5)" stroke="var(--l5)" d="M95.45,219A31.55,31.55 0 0 1 158.55,219H149.39A22.39,22.39 0 0 0 104.61,219Z"/>
+<linearGradient id="l4" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="113" y2="219"><stop stop-color="var(--l4)" stop-opacity="0.9"/><stop offset="1" stop-color="var(--l4)" stop-opacity="0.35"/></linearGradient>
+<path fill="url(#l4)" stroke="var(--l4)" d="M84.2,219A42.8,42.8 0 0 1 169.8,219H160.95A33.95,33.95 0 0 0 93.05,219Z"/>
+<linearGradient id="l3" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="113" y2="219"><stop stop-color="var(--l3)" stop-opacity="0.9"/><stop offset="1" stop-color="var(--l3)" stop-opacity="0.35"/></linearGradient>
+<path fill="url(#l3)" stroke="var(--l3)" d="M73.08,219A53.92,53.92 0 0 1 180.92,219H172.2A45.2,45.2 0 0 0 81.8,219Z"/>
+<linearGradient id="l2" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="113" y2="219"><stop stop-color="var(--l2)" stop-opacity="0.9"/><stop offset="1" stop-color="var(--l2)" stop-opacity="0.35"/></linearGradient>
+<path fill="url(#l2)" stroke="var(--l2)" d="M60.61,219A66.39,66.39 0 0 1 193.39,219H183.32A56.32,56.32 0 0 0 70.68,219Z"/>
+<linearGradient id="l1" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="113" y2="219"><stop stop-color="var(--l1)" stop-opacity="0.9"/><stop offset="1" stop-color="var(--l1)" stop-opacity="0.35"/></linearGradient>
+<path fill="url(#l1)" stroke="var(--l1)" d="M43.29,219A83.71,83.71 0 0 1 210.71,219H195.79A68.79,68.79 0 0 0 58.21,219Z"/>
+<linearGradient id="l0" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="113" y2="219"><stop stop-color="var(--l0)" stop-opacity="0.9"/><stop offset="1" stop-color="var(--l0)" stop-opacity="0.35"/></linearGradient>
+<path fill="url(#l0)" stroke="var(--l0)" d="M22.2,219A104.8,104.8 0 0 1 231.8,219H213.11A86.11,86.11 0 0 0 40.89,219Z"/>
+<g class="l0"><path d="M253,82.5A5,5 0 0 1 263,82.5Z"/></g>
+<text class="end number" x="304" y="84">35.8%</text>
+<text class="strong" x="312" y="84">Rust</text>
+<g class="l1"><path d="M253,105A5,5 0 0 1 263,105Z"/></g>
+<text class="end number" x="304" y="106.5">23.5%</text>
+<text class="strong" x="312" y="106.5">TypeScript</text>
+<g class="l2"><path d="M253,127.5A5,5 0 0 1 263,127.5Z"/></g>
+<text class="end number" x="304" y="129">13.6%</text>
+<text class="strong" x="312" y="129">Go</text>
+<g class="l3"><path d="M253,150A5,5 0 0 1 263,150Z"/></g>
+<text class="end number" x="304" y="151.5">9.8%</text>
+<text class="strong" x="312" y="151.5">Swift</text>
+<g class="l4"><path d="M253,172.5A5,5 0 0 1 263,172.5Z"/></g>
+<text class="end number" x="304" y="174">7.7%</text>
+<text class="strong" x="312" y="174">Kotlin</text>
+<g class="l5"><path d="M253,195A5,5 0 0 1 263,195Z"/></g>
+<text class="end number" x="304" y="196.5">5.5%</text>
+<text class="strong" x="312" y="196.5">Vue</text>
+<g class="other"><path d="M253,217.5A5,5 0 0 1 263,217.5Z"/></g>
+<text class="end number" x="304" y="219">4.0%</text>
+<text class="strong" x="312" y="219">8 others</text>
+
+</svg>
