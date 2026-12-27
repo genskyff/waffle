@@ -1,0 +1,146 @@
+{# A report on the last full week, and on how the languages of the last 90 days compare with all time.
+   Yellow is what is new. #}
+{% from "shared/card.jinja" import card, heading %}
+
+{% set STYLE %}
+    svg { --ink: #191919; --bar: #33332e; --less: #a9a9a1; --rule: #d7d7d1; --edge: #191919; }
+    svg:target { --ink: #f0f6fc; --bar: #9198a1; --less: #4d555e; --rule: #3d444d; --edge: #fffa00; }
+    .total { font-family: "DIN Alternate", Bahnschrift, "Roboto Condensed", sans-serif-condensed, sans-serif; font-size: 36px; letter-spacing: 0; }
+    .tag { font: 600 10px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; letter-spacing: 0.4px; }
+    .ink { fill: var(--ink); }
+    .bar { fill: var(--bar); }
+    .less { fill: var(--less); }
+    .rule { fill: var(--rule); }
+    .new { fill: #fffa00; }
+    .edged { fill: #fffa00; stroke: var(--edge); }
+{% endset %}
+
+{% set MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] %}
+
+{# The heading with a rule below it that is yellow up to `share`. #}
+{% macro gauge(total, subject, share, note) %}
+{{ heading(total, subject) }}
+<text class="tag end" x="370" y="40">{{ note }}</text>
+<path class="ink" d="M20,51H370v2H20Z"/>
+<path class="new" d="M20,50h{{ 350 * share }}v4H20Z"/>
+{% endmacro %}
+
+{% macro signed(number, text) %}{{ "+" if number > 0 else "−" if number < 0 else "±" }}{{ text }}{% endmacro %}
+
+{# The part of a bar from `low` to `high` above the axis, or below it if `sign` is 1. #}
+{% macro bar(x, axis, sign, low, high) %}M{{ x }},{{ axis + sign * (low + 1.2) }}h4.1V{{ axis + sign * (high + 1.2) }}h-4.1Z{% endmacro %}
+
+{% block stats %}
+{% call card(STYLE) %}
+{# The week in progress is only the end of the last full one: on schedule, it is minutes old. #}
+{% set year = weeks[-53:-1] %}
+{% set week = weeks[-2] %}
+{% set next = weeks[-1] %}
+{% set record = weeks | map(attribute="commits") | max %}
+{% set mean = year | sum(attribute="commits") / 52 %}
+{% set days %}{{ MONTHS[week.month - 1] }} {{ week.day }}–{% if next.day == 1 or next.month == week.month %}{{ week.day + 6 }}{% else %}{{ MONTHS[next.month - 1] }} {{ next.day - 1 }}{% endif %}{% endset %}
+{{ gauge(
+  week.commits,
+  "commit" ~ ("" if week.commits == 1 else "s") ~ ", " ~ days,
+  week.commits / (record or 1),
+  "MEAN " ~ ("%.0f" if mean >= 10 else "%.1f") | format(mean) ~ " / RECORD " ~ record,
+) }}
+
+<text class="tag" x="20" y="67">LINES PER WEEK</text>
+{# An import can be many times the size of any other week. Then the scale ends at the third largest bar,
+   and the ones that are longer are cut and labelled. #}
+{% set additions = year | map(attribute="additions") | list %}
+{% set deletions = year | map(attribute="deletions") | list %}
+{% set largest = (additions + deletions) | sort(reverse=true) %}
+{% set limit = (largest[2] if largest[0] > 4 * largest[2] else 0) or largest[0] or 1 %}
+{% set up = [limit, additions | max] | min %}
+{% set down = [limit, deletions | max] | min %}
+{# Leaves room for the labels between the title above and the months below. #}
+{% set top = 83 if additions | max > limit else 73 %}
+{% set bottom = 151 if deletions | max > limit else 161 %}
+{% set scale = (bottom - top) / (up + down or 1) %}
+{% set axis = top + scale * up %}
+{% set unit = (limit / 2) | nice %}
+{% for lines in [unit, unit // 2, -(unit // 2), -unit] %}
+{% if lines and -down <= lines <= up %}
+{% set y = axis - scale * lines %}
+<path class="rule" d="M20,{{ y }}H370v1H20Z"/>
+<text class="tag" x="20" y="{{ y - 3 if y > 80 else y + 10 }}">{{ signed(lines, lines | abs | compact) }}</text>
+{% endif %}
+{% endfor %}
+{% for lines, sign, class in [[additions, -1, "bar"], [deletions, 1, "less"]] %}
+{% for count in lines %}
+{% if count %}
+{% set x = 54 + 6.1 * loop.index0 %}
+{% set height = [1, scale * [count, limit] | min] | max %}
+{% set class = "edged" if loop.last else class %}
+{% if count > limit %}
+<path class="{{ class }}" d="{{ bar(x, axis, sign, 0, height - 7) }}{{ bar(x, axis, sign, height - 5, height) }}"/>
+<text class="tag middle" x="{{ x + 2 }}" y="{{ axis + sign * height + (12 if sign == 1 else -4) }}">{{ count | compact }}</text>
+{% else %}
+<path class="{{ class }}" d="{{ bar(x, axis, sign, 0, height) }}"/>
+{% endif %}
+{% endif %}
+{% endfor %}
+{% endfor %}
+<path class="ink" d="M20,{{ axis - 0.6 }}H370v1.2H20Z"/>
+{% for week in year %}
+{% if week.month in [1, 4, 7, 10] and week.day <= 7 %}
+<text class="tag" x="{{ 54 + 6.1 * loop.index0 }}" y="175">{{ MONTHS[week.month - 1] | upper }}</text>
+{% endif %}
+{% endfor %}
+
+<path class="new" d="M20,190h3v36h-3Z"/>
+<text class="value" x="31" y="206">+{{ week.additions | compact }} −{{ week.deletions | compact }}</text>
+<text x="31" y="223">lines last week</text>
+<path class="ink" d="M151,190h3v36h-3Z"/>
+<text x="162" y="206"><tspan class="value">{{ stars | digits }}</tspan><tspan dx="5">stars</tspan></text>
+<text x="162" y="223">+{{ new_stars | digits }} in 90 days</text>
+<path class="ink" d="M258,190h3v36h-3Z"/>
+<text class="value" x="269" y="206">{{ views | digits }}</text>
+<text x="269" y="223">14-day views</text>
+{% set most = daily_views | max if daily_views else 0 %}
+{% for count in daily_views %}
+{% if count %}
+<path class="bar" d="M{{ 322 + 3.5 * loop.index0 }},206h2.5v{{ -([1, 14 * count / most] | max) }}h-2.5Z"/>
+{% endif %}
+{% endfor %}
+{% endcall %}
+{% endblock %}
+
+{% block langs %}
+{% call card(STYLE) %}
+{% set ns = namespace(languages=[]) %}
+{% for language in languages if language.commits %}
+{% set ns.languages = ns.languages + [{"name": language.name, "recent": language.weeks[-14:] | sum, "ever": language.commits}] %}
+{% endfor %}
+{% set recent = ns.languages | sum(attribute="recent") or 1 %}
+{% set ever = ns.languages | sum(attribute="ever") or 1 %}
+{% set top = (ns.languages | sort(attribute="recent,ever", reverse=true))[:7] %}
+{% if top %}
+{{ gauge("%.0f%%" | format(100 * top[0].recent / recent), top[0].name ~ ", last 90 days", top[0].recent / recent, "BY COMMITS") }}
+{% else %}
+{{ gauge("0", "languages, last 90 days", 0, "BY COMMITS") }}
+{% endif %}
+<text class="tag end" x="370" y="70">VS ALL TIME</text>
+{% set most = [top | map(attribute="recent") | max / recent, top | map(attribute="ever") | max / ever] | max if top else 1 %}
+{% for language in top %}
+{% set y = 86 + 23 * loop.index0 %}
+{% set now = language.recent / recent %}
+{% set before = language.ever / ever %}
+{% set x_now = 118 + 172 * now / most %}
+{% set x_before = 118 + 172 * before / most %}
+{% if not loop.first %}
+<path class="rule" d="M20,{{ y - 12 }}H370v1H20Z"/>
+{% endif %}
+<text class="strong" x="20" y="{{ y + 4 }}">{{ language.name }}</text>
+{% set percent = (100 * now) | round | int %}
+{% set change = percent - (100 * before) | round | int %}
+<path class="{{ "ink" if change > 0 else "rule" }}" d="M{{ x_before }},{{ y - 1 }}H{{ x_now }}v2H{{ x_before }}Z"/>
+<path class="bar" d="M{{ x_before - 1 }},{{ y - 5 }}h2v10h-2Z"/>
+<rect class="{{ "edged" if change > 0 else "bar" }}" x="{{ x_now - 4 }}" y="{{ y - 4 }}" width="8" height="8"/>
+<text class="strong end number" x="328" y="{{ y + 4 }}">{{ percent }}%</text>
+<text class="end number" x="370" y="{{ y + 4 }}">{{ signed(change, change | abs) }}</text>
+{% endfor %}
+{% endcall %}
+{% endblock %}

@@ -1,0 +1,79 @@
+{# The year as a clock with January at the top: a spiral through the last five years, with a bar for each
+   week, and a rose with a petal for each month, made up of the languages. #}
+{% from "shared/card.jinja" import card, percent %}
+
+{% macro heading(total, subject) %}
+<text class="total" x="20" y="46">{{ total }}</text>
+<text class="subject" x="20" y="66">{{ subject }}</text>
+{% endmacro %}
+
+{# The face of the clock. The caller draws around its centre, up to 88 px away from it. #}
+{% macro clock(note) %}
+<g transform="translate(272 121)">
+{{ caller() }}
+{% for month in "JFMAMJJASOND" %}
+{% set angle = 30 * loop.index0 + 15 %}
+<text class="small middle" transform="rotate({{ angle }}) translate(0 -95) rotate({{ -angle }})" y="3.5">{{ month }}</text>
+{% endfor %}
+</g>
+<text class="small end" x="370" y="17">{{ note }}</text>
+{% endmacro %}
+
+{% block stats %}
+{% call card() %}
+{{ heading(commits | digits, "commits since " ~ since) }}
+{% for value, label in [
+  [repositories, "repositories"],
+  [stars, "stars"],
+  [forks, "forks"],
+  [views, "14-day views"],
+  [additions + deletions, "lines changed"],
+] %}
+<text x="20" y="{{ 120 + 26 * loop.index0 }}"><tspan class="value">{{ value | compact }}</tspan><tspan dx="6">{{ label }}</tspan></text>
+{% endfor %}
+{% call clock("1 turn per year") %}
+{% set first = weeks | length - 261 %}
+{% set peak = weeks[first:] | map(attribute="commits") | max or 1 %}
+{% for week in weeks[first:] %}
+{% set radius = 14 + 12.7 * loop.index0 / 52.18 %}
+{% set width = 0.12 * radius - 0.8 %}
+{% set length = [1, 10.5 * (week.commits / peak) ** 0.5] | max %}
+{# The list of weeks starts in January too. #}
+<rect class="{{ week.language if week.commits else "empty" }}" transform="rotate({{ 360 * (first + loop.index0) / 52.18 }})" x="{{ -width / 2 }}" y="{{ -radius - length }}" width="{{ width }}" height="{{ length }}"/>
+{% endfor %}
+{% endcall %}
+{% endcall %}
+{% endblock %}
+
+{% block langs %}
+{% call card() %}
+{{ heading(languages | length, "language" ~ ("" if languages | length == 1 else "s") ~ " by size") }}
+{% for row in rows %}
+{% set y = 98 + 21 * loop.index0 %}
+<circle class="{{ row.id }}" cx="24" cy="{{ y - 4 }}" r="4"/>
+<text class="strong" x="34" y="{{ y }}">{{ row.name }}</text>
+<text class="end number" x="146" y="{{ y }}">{{ percent(row.share) }}</text>
+{% endfor %}
+{% call clock("commits by month") %}
+{# Five years are 60 months, and every twelfth one is the same month of the year. #}
+{% set ns = namespace(peak=1, commits=0) %}
+{% for i in range(12) %}
+{% set ns.commits = 0 %}
+{% for row in rows %}
+{% set ns.commits = ns.commits + row.months[-60:][i::12] | sum %}
+{% endfor %}
+{% set ns.peak = [ns.peak, ns.commits] | max %}
+{% endfor %}
+{% for i in range(12) %}
+{# From the inside out. The area is the number of commits. #}
+{% set ns.commits = 0 %}
+{% for row in rows %}
+{% set inner = (256 + 7488 * ns.commits / ns.peak) ** 0.5 %}
+{% set ns.commits = ns.commits + row.months[-60:][i::12] | sum %}
+{% set outer = (256 + 7488 * ns.commits / ns.peak) ** 0.5 %}
+<circle r="{{ (inner + outer) / 2 }}" fill="none" stroke="var(--{{ row.id }})" stroke-width="{{ outer - inner }}" pathLength="360" stroke-dasharray="28.5 360" transform="rotate({{ 30 * months[-60:][i].month - 119.25 }})"/>
+{% endfor %}
+{% endfor %}
+{% endcall %}
+{% endcall %}
+{% endblock %}

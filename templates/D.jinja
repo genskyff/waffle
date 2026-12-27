@@ -1,0 +1,96 @@
+{# Blocks on a board: a building for each month of the last five years, with a floor for each language,
+   and a tile for each percent of the code. #}
+{% from "shared/card.jinja" import card, heading, language_list, languages_heading, metrics %}
+
+{% set STYLE %}
+    .left { fill: #000; opacity: 0.16; }
+    .right { fill: #000; opacity: 0.38; }
+{% endset %}
+
+{# Where a point of the board is in the image: `i` runs down to the right, `j` down to the left, and
+   `z` up. A step along `i` or `j` is `board.x` wide and `board.y` high. #}
+{% macro at(board, i, j, z) %}{{ board.left + board.x * (i - j) }},{{ board.top + board.y * (i + j) - z }}{% endmacro %}
+
+{% macro roof(board, i, j, z) %}M{{ at(board, i, j, z) }}L{{ at(board, i + board.size, j, z) }}L{{ at(board, i + board.size, j + board.size, z) }}L{{ at(board, i, j + board.size, z) }}Z{% endmacro %}
+
+{# The walls that face the reader, which meet at the front corner. #}
+{% macro left_wall(board, i, j, low, high) %}M{{ at(board, i, j + board.size, low) }}L{{ at(board, i + board.size, j + board.size, low) }}L{{ at(board, i + board.size, j + board.size, high) }}L{{ at(board, i, j + board.size, high) }}Z{% endmacro %}
+{% macro right_wall(board, i, j, low, high) %}M{{ at(board, i + board.size, j, low) }}L{{ at(board, i + board.size, j + board.size, low) }}L{{ at(board, i + board.size, j + board.size, high) }}L{{ at(board, i + board.size, j, high) }}Z{% endmacro %}
+
+{# `floors` are the class, the bottom and the top of each floor, from the ground up. #}
+{% macro building(board, i, j, floors) %}
+{% for class, low, high in floors %}
+<path class="{{ class }}" d="{{ left_wall(board, i, j, low, high) }}{{ right_wall(board, i, j, low, high) }}"/>
+{% endfor %}
+{% set class, _, top = floors[-1] %}
+<path class="left" d="{{ left_wall(board, i, j, 0, top) }}"/>
+<path class="right" d="{{ right_wall(board, i, j, 0, top) }}"/>
+<path class="{{ class }}" d="{{ roof(board, i, j, top) }}"/>
+{% endmacro %}
+
+{% block stats %}
+{% call card(STYLE) %}
+{{ heading(commits | digits, "commits since " ~ since) }}
+{# The corner at the back is to the right of the heading, so that it has room for the tallest building. #}
+{% set board = {"left": 274, "top": 75, "x": 16, "y": 6.6, "size": 0.8} %}
+{% set now = months[-1] %}
+{% set january = months | length - now.month - 48 %}
+{% set tallest = months[january:] | map(attribute="commits") | max %}
+{% set peak = tallest or 1 %}
+<text class="small end" x="370" y="17">tallest month: {{ tallest | digits }}</text>
+{% set ns = namespace(floors=[], top=0) %}
+{# `i` years and `j` months before December of the latest year, which is at the back. What is in front
+   comes later and hides what is behind it. #}
+{% for j in range(12) %}
+{% for i in range(5) %}
+{% set index = january + 12 * (4 - i) + 11 - j %}
+{% if index < months | length %}
+{% set commits = months[index].commits %}
+{% if commits %}
+{# The main language is on top, where its roof shows. What is too little for a floor of its own is on
+   the ground floor with the other languages. #}
+{% set key = "months." ~ index %}
+{% set least = 0.06 * commits %}
+{% set named = rows | rejectattr("id", "eq", "other") | selectattr(key, "ge", least) | sort(attribute=key) %}
+{% set ns.top = 48 * (commits - named | sum(attribute=key)) / peak %}
+{% set ns.floors = [["other", 0, ns.top]] if ns.top > 48 * least / peak or not named else [] %}
+{% for row in named %}
+{% set bottom = ns.top if ns.floors else 0 %}
+{% set ns.top = ns.top + 48 * row.months[index] / peak %}
+{% set ns.floors = ns.floors + [[row.id, bottom, ns.top]] %}
+{% endfor %}
+{{ building(board, i, j, ns.floors) }}
+{% else %}
+<path class="empty" d="{{ roof(board, i, j, 0) }}"/>
+{% endif %}
+{% endif %}
+{% endfor %}
+{% endfor %}
+{% for i in [0, 2, 4] %}
+<text class="small end number{{ " strong" if i == 0 }}" x="{{ 269 + 16 * (i + 0.4 - 12) }}" y="{{ 83 + 6.6 * (i + 0.4 + 12) }}">{{ now.year - i }}</text>
+{% endfor %}
+{% for j, name in [[11, "Jan"], [8, "Apr"], [5, "Jul"], [2, "Oct"]] %}
+<text class="small" x="{{ 279 + 16 * (5 - j - 0.4) }}" y="{{ 83 + 6.6 * (5 + j + 0.4) }}">{{ name }}</text>
+{% endfor %}
+{{ metrics() }}
+{% endcall %}
+{% endblock %}
+
+{% block langs %}
+{% call card(STYLE) %}
+{{ languages_heading() }}
+<text class="end" x="370" y="40">height: commits</text>
+{% set board = {"left": 130, "top": 104, "x": 10.8, "y": 4.9, "size": 0.86} %}
+{% set peak = rows | map(attribute="commits") | max or 1 if rows else 1 %}
+{% set ns = namespace(share=0, tiles=0) %}
+{# The highest are at the back. #}
+{% for row in rows | sort(attribute="commits", reverse=true) %}
+{% set ns.share = ns.share + row.share %}
+{% for tile in range(ns.tiles, (100 * ns.share) | round | int) %}
+{{ building(board, tile % 10, tile // 10, [[row.id, 0, 4 + 36 * row.commits / peak]]) }}
+{% endfor %}
+{% set ns.tiles = (100 * ns.share) | round | int %}
+{% endfor %}
+{% call(x, y) language_list() %}<path d="M{{ x - 6 }},{{ y - 4 }}l6,-3l6,3l-6,3z"/>{% endcall %}
+{% endcall %}
+{% endblock %}

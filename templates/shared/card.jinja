@@ -1,0 +1,78 @@
+{# What the templates have in common. #}
+
+{# The frame of an image. The colours are GitHub's own, the dark ones apply when the image is embedded
+   with #gh-dark-mode-only. A language has its colour as a variable and a class called like its `id`. #}
+{% macro card(style="") %}
+<svg xmlns="http://www.w3.org/2000/svg" id="gh-dark-mode-only" width="390" height="242" viewBox="0 0 390 242">
+  <style>
+    svg {
+      --text: #1f2328;
+      --muted: #59636e;
+      --empty: #eff2f5;
+      --other: #afb8c1;
+      {% for row in rows %}
+      --{{ row.id }}: {{ row.light }};
+      {% endfor %}
+      font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
+    svg:target {
+      --text: #f0f6fc;
+      --muted: #9198a1;
+      --empty: #151b23;
+      --other: #768390;
+      {% for row in rows %}
+      --{{ row.id }}: {{ row.dark }};
+      {% endfor %}
+    }
+
+    {% for id in ["empty", "other"] + (rows | map(attribute="id") | list) %}
+    .{{ id }} { fill: var(--{{ id }}); }
+    {% endfor %}
+    text { fill: var(--muted); }
+    .total, .value, .strong { fill: var(--text); }
+    .total { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
+    .subject { font-size: 14px; }
+    .value { font-size: 16px; font-weight: 600; }
+    .small { font-size: 10px; }
+    .middle { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .number { font-variant-numeric: tabular-nums; }
+{{ style }}
+  </style>
+{{ caller() }}
+</svg>
+{% endmacro %}
+
+{% macro heading(total, subject) %}
+<text x="20" y="40"><tspan class="total">{{ total }}</tspan><tspan class="subject" dx="8">{{ subject }}</tspan></text>
+{% endmacro %}
+
+{% macro languages_heading() %}
+{{ heading(languages | length, "language" ~ ("" if languages | length == 1 else "s") ~ " by size of code") }}
+{% endmacro %}
+
+{# The numbers at the bottom. #}
+{% macro metrics(total=additions + deletions, label="lines changed") %}
+{% for x, value, label in [
+  [20, total, label],
+  [117, repositories, "repositories"],
+  [203, stars, "stars"],
+  [253, forks, "forks"],
+  [301, views, "14-day views"],
+] %}
+<text class="value" x="{{ x }}" y="208">{{ value | digits }}</text>
+<text x="{{ x }}" y="224">{{ label }}</text>
+{% endfor %}
+{% endmacro %}
+
+{# The languages with their share, to the right of a picture. The caller draws a mark at the baseline. #}
+{% macro language_list() %}
+{% for row in rows %}
+{% set y = 84 + 22.5 * loop.index0 %}
+<g class="{{ row.id }}">{{ caller(258, y) }}</g>
+<text class="end number" x="304" y="{{ y }}">{{ percent(row.share) }}</text>
+<text class="strong" x="312" y="{{ y }}">{{ row.name }}</text>
+{% endfor %}
+{% endmacro %}
+
+{% macro percent(share) %}{{ "%.1f" | format(100 * share) }}%{% endmacro %}

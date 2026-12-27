@@ -1,0 +1,105 @@
+{# Ridges, one behind the other: the hours of the day on each day of the week, and the last five years
+   in each language. #}
+{% from "shared/card.jinja" import card, heading, languages_heading, metrics, percent %}
+
+{# The sky as hours after 06:00, with its colour in the light theme and in the dark one. #}
+{% set SKY = [
+  [0, "#e16f24", "#ffa657"],
+  [3, "#54aeff", "#79c0ff"],
+  [8, "#218bff", "#58a6ff"],
+  [12, "#e16f24", "#ffa28b"],
+  [14, "#bf3989", "#f778ba"],
+  [16.5, "#8250df", "#bc8cff"],
+  [20, "#4c36a8", "#7d6bf0"],
+  [24, "#e16f24", "#ffa657"],
+] %}
+{% set STYLE %}
+    svg { {% for _, light, dark in SKY %}--sky{{ loop.index0 }}: {{ light }}; {% endfor %}}
+    svg:target { {% for _, light, dark in SKY %}--sky{{ loop.index0 }}: {{ dark }}; {% endfor %}}
+{% endset %}
+
+{# Ridge `i` of `count`, that stands on `base` and has the points as its outline. A mask cuts it along
+   the outline of those in front of it, because the image is transparent. #}
+{% macro ridge(i, count, base, points, paint, opacity=1, edge=none) %}
+{% set outline = points | smooth %}
+<defs><path id="ridge{{ i }}" d="{{ outline }}V{{ base }}H{{ points[0][0] }}Z"/></defs>
+<mask id="mask{{ i }}" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="242">
+<path fill="#fff" d="M0,0H390V242H0Z"/>
+<g stroke="#000" stroke-width="3">{% for front in range(i + 1, count) %}<use href="#ridge{{ front }}"/>{% endfor %}</g>
+</mask>
+<g mask="url(#mask{{ i }})">
+<use href="#ridge{{ i }}" fill="{{ paint }}" opacity="{{ opacity }}"/>
+<path d="{{ outline }}" fill="none" stroke="{{ edge or paint }}" stroke-width="1.5"/>
+</g>
+{% endmacro %}
+
+{% block stats %}
+{% call card(STYLE) %}
+{# The four hours in a row with the most commits. #}
+{% set ns = namespace(by_hour=[], start=0, commits=0) %}
+{% for hour in range(24) %}
+{% set ns.by_hour = ns.by_hour + [hours | sum(attribute=hour | string)] %}
+{% endfor %}
+{% for start in range(24) %}
+{% set commits = (ns.by_hour * 2)[start:start + 4] | sum %}
+{% if commits > ns.commits %}
+{% set ns.start = start %}
+{% set ns.commits = commits %}
+{% endif %}
+{% endfor %}
+{% set share = ns.commits / (ns.by_hour | sum or 1) %}
+{{ heading("%.0f%%" | format(100 * share), "of commits between %02d:00 and %02d:00" | format(ns.start, (ns.start + 4) % 24)) }}
+
+<linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="52" x2="370">
+{% for hour, _, _ in SKY %}<stop offset="{{ hour / 24 }}" stop-color="var(--sky{{ loop.index0 }})"/>{% endfor %}
+</linearGradient>
+{% set peak = hours | map("max") | max or 1 %}
+{% for day, name in [[1, "Mon"], [2, "Tue"], [3, "Wed"], [4, "Thu"], [5, "Fri"], [6, "Sat"], [0, "Sun"]] %}
+{% set base = 100 + 11.5 * loop.index0 %}
+{% set next = hours[(day + 1) % 7] %}
+{# Each hour has its point in the middle, and the ridge goes on to 06:00 on both sides. #}
+{% set ns.points = [[52, base - 43 * (hours[day][5] + hours[day][6]) / 2 / peak]] %}
+{% for count in hours[day][6:] + next[:6] %}
+{% set ns.points = ns.points + [[52 + 13.25 * (loop.index0 + 0.5), base - 43 * count / peak]] %}
+{% endfor %}
+{% set ns.points = ns.points + [[370, base - 43 * (next[5] + next[6]) / 2 / peak]] %}
+{{ ridge(loop.index0, 7, base, ns.points, "url(#sky)", opacity=0.55) }}
+<text class="small" x="20" y="{{ base + 1 }}">{{ name }}</text>
+{% endfor %}
+{% for hour, anchor in [[6, ""], [12, "middle"], [18, "middle"], [0, "middle"], [6, "end"]] %}
+<text class="small number {{ anchor }}" x="{{ 52 + 79.5 * loop.index0 }}" y="183">{{ "%02d" | format(hour) }}:00</text>
+{% endfor %}
+{{ metrics() }}
+{% endcall %}
+{% endblock %}
+
+{% block langs %}
+{% call card() %}
+{{ languages_heading() }}
+<text class="end" x="370" y="40">commits by month</text>
+{% for row in rows %}
+{% set base = 88 + 21.5 * loop.index0 %}
+{# Every month is averaged with its neighbours, and counts twice itself. #}
+{% set commits = row.months[-61:] + row.months[-1:] %}
+{% set ns = namespace(averages=[], points=[]) %}
+{% for before, now, after in commits | zip(commits[1:], commits[2:]) %}
+{% set ns.averages = ns.averages + [(before + 2 * now + after) / 4] %}
+{% endfor %}
+{% set peak = ns.averages | max or 1 %}
+{% for average in ns.averages %}
+{% set ns.points = ns.points + [[116 + 210 * loop.index0 / 59, base - 30 * average / peak]] %}
+{% endfor %}
+<linearGradient id="fade{{ loop.index0 }}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{{ base - 30 }}" y2="{{ base }}">
+<stop stop-color="var(--{{ row.id }})" stop-opacity="0.8"/><stop offset="1" stop-color="var(--{{ row.id }})" stop-opacity="0.12"/>
+</linearGradient>
+{{ ridge(loop.index0, rows | length, base, ns.points, "url(#fade" ~ loop.index0 ~ ")", edge="var(--" ~ row.id ~ ")") }}
+<text class="strong" x="20" y="{{ base + 1 }}">{{ row.name }}</text>
+<text class="end number" x="370" y="{{ base + 1 }}">{{ percent(row.share) }}</text>
+{% endfor %}
+{% for month in months[-60:] %}
+{% if month.month == 1 %}
+<text class="small number{{ " strong" if month.year == months[-1].year }}" x="{{ 116 + 210 * loop.index0 / 59 }}" y="{{ 81.5 + 21.5 * rows | length }}">{{ month.year }}</text>
+{% endif %}
+{% endfor %}
+{% endcall %}
+{% endblock %}

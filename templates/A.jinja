@@ -1,0 +1,61 @@
+{# Squares that stand for a week, or for a quarter in a language. The colour is the language with the
+   most commits, the strength how many there are. #}
+{% from "shared/card.jinja" import card, heading, languages_heading, metrics, percent %}
+
+{% set STYLE %}
+    .s1 { opacity: 0.4; }
+    .s2 { opacity: 0.62; }
+    .s3 { opacity: 0.82; }
+{% endset %}
+
+{# Defines the shape #square, and tells in the corner what one of them stands for. #}
+{% macro squares(unit) %}
+<defs><rect id="square" width="8" height="8" rx="2"/></defs>
+<text class="end" x="357" y="40">{{ unit }} per</text>
+<use href="#square" fill="var(--muted)" x="362" y="31"/>
+{% endmacro %}
+
+{# From s1 to s4, by how many of the three limits the amount is above. #}
+{% macro strength(amount, limits) %}s{{ 1 + (limits | select("lt", amount) | list | length) }}{% endmacro %}
+
+{% block stats %}
+{% call card(STYLE) %}
+{{ heading(commits | digits, "commits since " ~ since) }}
+{{ squares("1 week") }}
+{# Limits that give each strength a quarter of the weeks. #}
+{% set active = weeks | map(attribute="commits") | select | sort %}
+{% set last = active | length - 1 %}
+{% set limits = [active[(0.25 * last) | int], active[(0.5 * last) | int], active[(0.75 * last) | int]] %}
+{% for year, weeks in (weeks | groupby("year"))[-5:] %}
+{% set left = 20 + 73 * loop.index0 %}
+{% set class = "middle number" ~ (" strong" if loop.last else "") %}
+<text class="{{ class }}" x="{{ left + 29 }}" y="66">{{ weeks | sum(attribute="commits") | digits }}</text>
+{% for week in weeks %}
+<use href="#square" class="{{ week.language ~ " " ~ strength(week.commits, limits) if week.commits else "empty" }}" x="{{ left + 10 * (loop.index0 % 6) }}" y="{{ 72 + 10 * (loop.index0 // 6) }}"/>
+{% endfor %}
+<text class="{{ class }}" x="{{ left + 29 }}" y="176">{{ year }}</text>
+{% endfor %}
+{{ metrics() }}
+{% endcall %}
+{% endblock %}
+
+{% block langs %}
+{% call card(STYLE) %}
+{{ languages_heading() }}
+{{ squares("1 quarter") }}
+{# The months from January four years ago. #}
+{% set span = 48 + months[-1].month %}
+{% for year, _ in months[-span:] | groupby("year") %}
+<text class="small number{{ " strong" if loop.last }}" x="{{ 116 + 43 * loop.index0 }}" y="66">{{ year }}</text>
+{% endfor %}
+{% for row in rows %}
+{% set y = 74 + 23.7 * loop.index0 %}
+{% set quarters = row.months[-span:] | batch(3) | map("sum") | list %}
+<text class="strong" x="20" y="{{ y + 8 }}">{{ row.name }}</text>
+{% for commits in quarters %}
+<use href="#square" class="{{ row.id ~ " " ~ strength(commits / (quarters | max), [0.15, 0.4, 0.7]) if commits >= 0.5 else "empty" }}" x="{{ 116 + 10 * loop.index0 + 3 * (loop.index0 // 4) }}" y="{{ y }}"/>
+{% endfor %}
+<text class="end number" x="370" y="{{ y + 8 }}">{{ percent(row.share) }}</text>
+{% endfor %}
+{% endcall %}
+{% endblock %}

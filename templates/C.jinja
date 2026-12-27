@@ -1,0 +1,84 @@
+{# Half-circles whose area is an amount: the lines added and deleted in each of the last 60 months, and
+   the size of the code in each language. #}
+{% from "shared/card.jinja" import card, heading, language_list, languages_heading, metrics %}
+
+{% set STYLE %}
+    svg { --added: #1a7f37; --deleted: #cf222e; }
+    svg:target { --added: #3fb950; --deleted: #f85149; }
+    .added { fill: var(--added); }
+    .deleted { fill: var(--deleted); }
+{% endset %}
+
+{% macro half_circle(x, y, radius, up=true) %}M{{ x - radius }},{{ y }}A{{ radius }},{{ radius }} 0 0 {{ 1 if up else 0 }} {{ x + radius }},{{ y }}Z{% endmacro %}
+
+{% macro fade(id, color, from, to) %}
+<linearGradient id="{{ id }}" x2="0" y2="1"><stop stop-color="var(--{{ color }})" stop-opacity="{{ from }}"/><stop offset="1" stop-color="var(--{{ color }})" stop-opacity="{{ to }}"/></linearGradient>
+{% endmacro %}
+
+{% block stats %}
+{% call card(STYLE) %}
+<text x="20" y="40"><tspan class="total added">+{{ additions | compact }}</tspan><tspan class="total deleted" dx="8">−{{ deletions | compact }}</tspan><tspan class="subject" dx="8">lines since {{ since }}</tspan></text>
+
+{% set recent = months[-60:] %}
+{% set added = recent | map(attribute="additions") | list %}
+{% set deleted = recent | map(attribute="deletions") | list %}
+{# The largest circles are 68 px high above the axis and 42 px below it. #}
+{% set scale = [68 / (added | max or 1) ** 0.5, 42 / (deleted | max or 1) ** 0.5] | min %}
+{# The widest distance between the months that keeps every circle within the card: the space that any
+   two of them leave between their centres has to hold the months between them. #}
+{% set ns = namespace(radii=[], distance=350, x=0) %}
+{% for lines in added | zip(deleted) %}
+{% set ns.radii = ns.radii + [scale * (lines | max) ** 0.5] %}
+{% endfor %}
+{% for left in ns.radii %}
+{% for right in ns.radii[loop.index:] %}
+{% set ns.distance = [ns.distance, (350 - left - right) / loop.index] | min %}
+{% endfor %}
+{% endfor %}
+{% for radius in ns.radii %}
+{% set ns.x = [ns.x, 20 + radius - ns.distance * loop.index0] | max %}
+{% endfor %}
+
+{{ fade("up", "added", 0.5, 0.06) }}
+{{ fade("down", "deleted", 0.06, 0.5) }}
+{% for lines, paint, color, up in [[added, "up", "added", true], [deleted, "down", "deleted", false]] %}
+<g fill="url(#{{ paint }})" stroke="var(--{{ color }})">
+{% for count in lines %}
+{% if count %}
+<path d="{{ half_circle(ns.x + ns.distance * loop.index0, 125 if up else 127, scale * count ** 0.5, up) }}"/>
+{% endif %}
+{% endfor %}
+</g>
+{% endfor %}
+
+{# A half-circle of about 9 px for a round number, as the key. #}
+{% set unit = ((9 / scale) ** 2) | nice %}
+{% set radius = scale * unit ** 0.5 %}
+<path d="{{ half_circle(370 - radius, 184, radius) }}" fill="none" stroke="var(--muted)"/>
+<text class="small end" x="{{ 365 - 2 * radius }}" y="184">{{ unit | compact }} per month</text>
+{% for month in recent %}
+{% set x = [31, ns.x + ns.distance * loop.index0] | max %}
+{% if month.month == 1 and x < 280 - 2 * radius %}
+<text class="small middle number" x="{{ x }}" y="184">{{ month.year }}</text>
+{% endif %}
+{% endfor %}
+{{ metrics(commits, "commits") }}
+{% endcall %}
+{% endblock %}
+
+{% block langs %}
+{% call card() %}
+{{ languages_heading() }}
+{# Rings around each other, the smallest in the middle. #}
+{% set ns = namespace(share=0) %}
+{% for row in rows | sort(attribute="share") %}
+{% set inner = 106 * ns.share ** 0.5 %}
+{% set ns.share = ns.share + row.share %}
+{% set outer = 106 * ns.share ** 0.5 - 1.2 %}
+{% set inner = [inner + 1.2, outer - 1] | min if inner else 0 %}
+<linearGradient id="{{ row.id }}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="113" y2="219"><stop stop-color="var(--{{ row.id }})" stop-opacity="0.9"/><stop offset="1" stop-color="var(--{{ row.id }})" stop-opacity="0.35"/></linearGradient>
+<path fill="url(#{{ row.id }})" stroke="var(--{{ row.id }})" d="M{{ 127 - outer }},219A{{ outer }},{{ outer }} 0 0 1 {{ 127 + outer }},219H{{ 127 + inner }}{% if inner %}A{{ inner }},{{ inner }} 0 0 0 {{ 127 - inner }},219{% endif %}Z"/>
+{% endfor %}
+{% call(x, y) language_list() %}<path d="{{ half_circle(x, y - 1.5, 5) }}"/>{% endcall %}
+{% endcall %}
+{% endblock %}
