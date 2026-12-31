@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="gh-dark-mode-only" width="390" height="242" viewBox="0 0 390 242">
+  <style>
+    svg {
+      --text: #1f2328;
+      --muted: #59636e;
+      --empty: #eff2f5;
+      --other: #afb8c1;
+      --l0: #dea584;
+      --l1: #3178c6;
+      --l2: #a97bff;
+      --l3: #d4c54f;
+      --l4: #3572a5;
+      --l5: #663399;
+      --other: #afb8c1;
+      font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    }
+    svg:target {
+      --text: #f0f6fc;
+      --muted: #9198a1;
+      --empty: #151b23;
+      --other: #768390;
+      --l0: #dea584;
+      --l1: #3178c6;
+      --l2: #a97bff;
+      --l3: #f1e05a;
+      --l4: #3572a5;
+      --l5: #784ba5;
+      --other: #768390;
+    }
+
+    .empty { fill: var(--empty); }
+    .other { fill: var(--other); }
+    .l0 { fill: var(--l0); }
+    .l1 { fill: var(--l1); }
+    .l2 { fill: var(--l2); }
+    .l3 { fill: var(--l3); }
+    .l4 { fill: var(--l4); }
+    .l5 { fill: var(--l5); }
+    .other { fill: var(--other); }
+    text { fill: var(--muted); }
+    .total, .value, .strong { fill: var(--text); }
+    .total { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
+    .subject { font-size: 14px; }
+    .value { font-size: 16px; font-weight: 600; }
+    .small { font-size: 10px; }
+    .middle { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .number { font-variant-numeric: tabular-nums; }
+    .s1 { opacity: 0.4; }
+    .s2 { opacity: 0.62; }
+    .s3 { opacity: 0.82; }
+
+  </style>
+<text x="20" y="40"><tspan class="total">17</tspan><tspan class="subject" dx="8">languages by size of code</tspan></text>
+
+
+<defs><rect id="square" width="8" height="8" rx="2"/></defs>
+<text class="end" x="357" y="40">1 quarter per</text>
+<use href="#square" fill="var(--muted)" x="362" y="31"/>
+
+<text class="small number" x="116" y="66">2022</text>
+<text class="small number" x="159" y="66">2023</text>
+<text class="small number" x="202" y="66">2024</text>
+<text class="small number" x="245" y="66">2025</text>
+<text class="small number strong" x="288" y="66">2026</text>
+<text class="strong" x="20" y="82">Rust</text>
+<use href="#square" class="l0 s1" x="116" y="74"/>
+<use href="#square" class="empty" x="126" y="74"/>
+<use href="#square" class="empty" x="136" y="74"/>
+<use href="#square" class="empty" x="146" y="74"/>
+<use href="#square" class="empty" x="159" y="74"/>
+<use href="#square" class="l0 s1" x="169" y="74"/>
+<use href="#square" class="l0 s1" x="179" y="74"/>
+<use href="#square" class="l0 s1" x="189" y="74"/>
+<use href="#square" class="l0 s4" x="202" y="74"/>
+<use href="#square" class="l0 s1" x="212" y="74"/>
+<use href="#square" class="l0 s2" x="222" y="74"/>
+<use href="#square" class="l0 s2" x="232" y="74"/>
+<use href="#square" class="l0 s1" x="245" y="74"/>
+<use href="#square" class="l0 s4" x="255" y="74"/>
+<use href="#square" class="l0 s1" x="265" y="74"/>
+<use href="#square" class="l0 s2" x="275" y="74"/>
+<use href="#square" class="l0 s1" x="288" y="74"/>
+<use href="#square" class="l0 s1" x="298" y="74"/>
+<use href="#square" class="l0 s2" x="308" y="74"/>
+<use href="#square" class="l0 s4" x="318" y="74"/>
+<text class="end number" x="370" y="82">38.9%</text>
+<text class="strong" x="20" y="105.7">TypeScript</text>
+<use href="#square" class="empty" x="116" y="97.7"/>
+<use href="#square" class="empty" x="126" y="97.7"/>
+<use href="#square" class="empty" x="136" y="97.7"/>
+<use href="#square" class="empty" x="146" y="97.7"/>
+<use href="#square" class="empty" x="159" y="97.7"/>
+<use href="#square" class="empty" x="169" y="97.7"/>
+<use href="#square" class="l1 s1" x="179" y="97.7"/>
+<use href="#square" class="l1 s1" x="189" y="97.7"/>
+<use href="#square" class="l1 s1" x="202" y="97.7"/>
+<use href="#square" class="l1 s1" x="212" y="97.7"/>
+<use href="#square" class="l1 s2" x="222" y="97.7"/>
+<use href="#square" class="l1 s2" x="232" y="97.7"/>
+<use href="#square" class="l1 s1" x="245" y="97.7"/>
+<use href="#square" class="l1 s1" x="255" y="97.7"/>
+<use href="#square" class="l1 s1" x="265" y="97.7"/>
+<use href="#square" class="l1 s1" x="275" y="97.7"/>
+<use href="#square" class="l1 s1" x="288" y="97.7"/>
+<use href="#square" class="l1 s1" x="298" y="97.7"/>
+<use href="#square" class="l1 s4" x="308" y="97.7"/>
+<use href="#square" class="l1 s4" x="318" y="97.7"/>
+<text class="end number" x="370" y="105.7">30.4%</text>
+<text class="strong" x="20" y="129.4">Kotlin</text>
+<use href="#square" class="empty" x="116" y="121.4"/>
+<use href="#square" class="empty" x="126" y="121.4"/>
+<use href="#square" class="empty" x="136" y="121.4"/>
+<use href="#square" class="empty" x="146" y="121.4"/>
+<use href="#square" class="empty" x="159" y="121.4"/>
+<use href="#square" class="empty" x="169" y="121.4"/>
+<use href="#square" class="empty" x="179" y="121.4"/>
+<use href="#square" class="empty" x="189" y="121.4"/>
+<use href="#square" class="empty" x="202" y="121.4"/>
+<use href="#square" class="empty" x="212" y="121.4"/>
+<use href="#square" class="empty" x="222" y="121.4"/>
+<use href="#square" class="empty" x="232" y="121.4"/>
+<use href="#square" class="empty" x="245" y="121.4"/>
+<use href="#square" class="empty" x="255" y="121.4"/>
+<use href="#square" class="empty" x="265" y="121.4"/>
+<use href="#square" class="empty" x="275" y="121.4"/>
+<use href="#square" class="empty" x="288" y="121.4"/>
+<use href="#square" class="empty" x="298" y="121.4"/>
+<use href="#square" class="empty" x="308" y="121.4"/>
+<use href="#square" class="l2 s4" x="318" y="121.4"/>
+<text class="end number" x="370" y="129.4">17.3%</text>
+<text class="strong" x="20" y="153.1">JavaScript</text>
+<use href="#square" class="empty" x="116" y="145.1"/>
+<use href="#square" class="empty" x="126" y="145.1"/>
+<use href="#square" class="empty" x="136" y="145.1"/>
+<use href="#square" class="empty" x="146" y="145.1"/>
+<use href="#square" class="empty" x="159" y="145.1"/>
+<use href="#square" class="empty" x="169" y="145.1"/>
+<use href="#square" class="empty" x="179" y="145.1"/>
+<use href="#square" class="empty" x="189" y="145.1"/>
+<use href="#square" class="empty" x="202" y="145.1"/>
+<use href="#square" class="empty" x="212" y="145.1"/>
+<use href="#square" class="empty" x="222" y="145.1"/>
+<use href="#square" class="empty" x="232" y="145.1"/>
+<use href="#square" class="empty" x="245" y="145.1"/>
+<use href="#square" class="empty" x="255" y="145.1"/>
+<use href="#square" class="empty" x="265" y="145.1"/>
+<use href="#square" class="empty" x="275" y="145.1"/>
+<use href="#square" class="empty" x="288" y="145.1"/>
+<use href="#square" class="l3 s4" x="298" y="145.1"/>
+<use href="#square" class="l3 s4" x="308" y="145.1"/>
+<use href="#square" class="l3 s3" x="318" y="145.1"/>
+<text class="end number" x="370" y="153.1">4.6%</text>
+<text class="strong" x="20" y="176.8">Python</text>
+<use href="#square" class="empty" x="116" y="168.8"/>
+<use href="#square" class="empty" x="126" y="168.8"/>
+<use href="#square" class="empty" x="136" y="168.8"/>
+<use href="#square" class="empty" x="146" y="168.8"/>
+<use href="#square" class="empty" x="159" y="168.8"/>
+<use href="#square" class="empty" x="169" y="168.8"/>
+<use href="#square" class="empty" x="179" y="168.8"/>
+<use href="#square" class="empty" x="189" y="168.8"/>
+<use href="#square" class="empty" x="202" y="168.8"/>
+<use href="#square" class="empty" x="212" y="168.8"/>
+<use href="#square" class="empty" x="222" y="168.8"/>
+<use href="#square" class="empty" x="232" y="168.8"/>
+<use href="#square" class="empty" x="245" y="168.8"/>
+<use href="#square" class="empty" x="255" y="168.8"/>
+<use href="#square" class="empty" x="265" y="168.8"/>
+<use href="#square" class="empty" x="275" y="168.8"/>
+<use href="#square" class="empty" x="288" y="168.8"/>
+<use href="#square" class="empty" x="298" y="168.8"/>
+<use href="#square" class="empty" x="308" y="168.8"/>
+<use href="#square" class="l4 s4" x="318" y="168.8"/>
+<text class="end number" x="370" y="176.8">3.2%</text>
+<text class="strong" x="20" y="200.5">CSS</text>
+<use href="#square" class="empty" x="116" y="192.5"/>
+<use href="#square" class="empty" x="126" y="192.5"/>
+<use href="#square" class="empty" x="136" y="192.5"/>
+<use href="#square" class="empty" x="146" y="192.5"/>
+<use href="#square" class="empty" x="159" y="192.5"/>
+<use href="#square" class="empty" x="169" y="192.5"/>
+<use href="#square" class="empty" x="179" y="192.5"/>
+<use href="#square" class="empty" x="189" y="192.5"/>
+<use href="#square" class="empty" x="202" y="192.5"/>
+<use href="#square" class="empty" x="212" y="192.5"/>
+<use href="#square" class="l5 s1" x="222" y="192.5"/>
+<use href="#square" class="l5 s1" x="232" y="192.5"/>
+<use href="#square" class="empty" x="245" y="192.5"/>
+<use href="#square" class="empty" x="255" y="192.5"/>
+<use href="#square" class="empty" x="265" y="192.5"/>
+<use href="#square" class="empty" x="275" y="192.5"/>
+<use href="#square" class="empty" x="288" y="192.5"/>
+<use href="#square" class="empty" x="298" y="192.5"/>
+<use href="#square" class="l5 s4" x="308" y="192.5"/>
+<use href="#square" class="l5 s4" x="318" y="192.5"/>
+<text class="end number" x="370" y="200.5">2.5%</text>
+<text class="strong" x="20" y="224.2">11 others</text>
+<use href="#square" class="empty" x="116" y="216.2"/>
+<use href="#square" class="empty" x="126" y="216.2"/>
+<use href="#square" class="empty" x="136" y="216.2"/>
+<use href="#square" class="empty" x="146" y="216.2"/>
+<use href="#square" class="empty" x="159" y="216.2"/>
+<use href="#square" class="empty" x="169" y="216.2"/>
+<use href="#square" class="empty" x="179" y="216.2"/>
+<use href="#square" class="empty" x="189" y="216.2"/>
+<use href="#square" class="empty" x="202" y="216.2"/>
+<use href="#square" class="other s1" x="212" y="216.2"/>
+<use href="#square" class="other s2" x="222" y="216.2"/>
+<use href="#square" class="other s2" x="232" y="216.2"/>
+<use href="#square" class="other s3" x="245" y="216.2"/>
+<use href="#square" class="other s1" x="255" y="216.2"/>
+<use href="#square" class="other s1" x="265" y="216.2"/>
+<use href="#square" class="other s1" x="275" y="216.2"/>
+<use href="#square" class="other s1" x="288" y="216.2"/>
+<use href="#square" class="other s2" x="298" y="216.2"/>
+<use href="#square" class="other s3" x="308" y="216.2"/>
+<use href="#square" class="other s4" x="318" y="216.2"/>
+<text class="end number" x="370" y="224.2">3.1%</text>
+
+</svg>
